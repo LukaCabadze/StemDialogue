@@ -8,6 +8,11 @@ Website and CMS API for **სამეცნიერო დიალოგი �
 | `frontend/` | Angular 22 public website built from the Figma design — see `frontend/README.md` |
 | `tools/`    | Small Windows helper scripts (environment check, Node.js install, package setup) |
 
+## Deploy with Dokploy
+
+See [DOKPLOY.md](DOKPLOY.md) for step-by-step setup using
+`docker-compose.dokploy.yml` (website, API, SQL Server and migrations).
+
 ## Run locally (Windows)
 
 Requirements: .NET SDK 8+ and Node.js 22.22+ / 24.15+ / 26+.

@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
+using StemDialogue.Application.Abstractions;
 using StemDialogue.Application.Identity;
 using StemDialogue.Domain.Common;
 using StemDialogue.Domain.Events;
@@ -21,6 +22,7 @@ public sealed class DatabaseInitializer(
     UserManager<ApplicationUser> users,
     RoleManager<IdentityRole> roles,
     IConfiguration configuration,
+    IFileStorage storage,
     TimeProvider clock,
     ILogger<DatabaseInitializer> logger)
 {
@@ -34,7 +36,12 @@ public sealed class DatabaseInitializer(
         await SeedRolesAsync();
         await SeedBootstrapAdminAsync();
         await SeedProjectAsync(ct);
-        if (includeDemoContent) await SeedDemoContentAsync(ct);
+        if (includeDemoContent)
+        {
+            await SeedDemoContentAsync(ct);
+            if (await new TestContentSeeder(db, storage, clock.GetUtcNow().UtcDateTime).SeedAsync(ct))
+                logger.LogInformation("Seeded development test content.");
+        }
     }
 
     private async Task SeedRolesAsync()

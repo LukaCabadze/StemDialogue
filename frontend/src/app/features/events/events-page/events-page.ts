@@ -77,11 +77,6 @@ export class EventsPage {
     stream: ({ params }) => this.api.filters(params.slug),
   });
 
-  protected readonly crumbs = computed(() => [
-    { label: this.text().nav.home, path: this.project.rootPath() },
-    { label: this.text().events.title },
-  ]);
-
   constructor() {
     effect(() => {
       const copy = this.text().events;
@@ -95,6 +90,8 @@ export class EventsPage {
       queryParams: change,
       queryParamsHandling: 'merge',
       replaceUrl: true,
+      // Only the filter changed: keep the reader where they are instead of jumping to the top.
+      scroll: 'manual',
     });
   }
 

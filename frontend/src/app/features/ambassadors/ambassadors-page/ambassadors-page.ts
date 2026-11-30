@@ -56,10 +56,6 @@ export class AmbassadorsPage {
 
   protected readonly data = computed<AmbassadorsDto | null>(() => (this.overview.hasValue() ? this.overview.value() : null));
   protected readonly title = computed(() => this.data()?.page?.title ?? this.text().ambassadors.title);
-  protected readonly crumbs = computed(() => [
-    { label: this.text().nav.home, path: this.project.rootPath() },
-    { label: this.title() },
-  ]);
 
   constructor() {
     effect(() => {

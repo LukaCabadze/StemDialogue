@@ -28,8 +28,13 @@ public sealed record LabeledValue(string Value, string Label);
 public static class PublicPaths
 {
     public static string Project(string project) => $"/projects/{project}";
-    public static string Page(string project, string key) =>
-        key == Domain.Pages.PageKeys.Home ? Project(project) : $"{Project(project)}/{key}";
+    /// <summary>"About" is a section of the home page (<c>#about</c>), not a page of its own.</summary>
+    public static string Page(string project, string key) => key switch
+    {
+        Domain.Pages.PageKeys.Home => Project(project),
+        Domain.Pages.PageKeys.About => $"{Project(project)}#about",
+        _ => $"{Project(project)}/{key}",
+    };
     public static string News(string project, string slug) => $"{Project(project)}/news/{slug}";
     public static string Event(string project, string slug) => $"{Project(project)}/stem-saturdays/{slug}";
     public static string Researcher(string project, string slug) => $"{Project(project)}/researchers/{slug}";

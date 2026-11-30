@@ -274,7 +274,9 @@ public sealed class ContentFlowTests(ApiFactory factory) : IClassFixture<ApiFact
         var response = await factory.Anonymous().GetAsync("/sitemap.xml");
         var xml = await response.Content.ReadAsStringAsync();
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        Assert.Contains("https://stemdialogue.com/projects/school2university/about", xml);
+        Assert.Contains("https://stemdialogue.com/projects/school2university/contact", xml);
+        // "About the project" is a section of the home page, not a separate URL.
+        Assert.DoesNotContain("/projects/school2university/about", xml);
     }
 
     [Fact]

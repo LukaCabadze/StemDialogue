@@ -6,6 +6,8 @@ export interface NavLink {
   readonly key: string;
   readonly label: string;
   readonly path: string;
+  /** Set for links to a section of a page (the about section of the home page). */
+  readonly fragment?: string;
 }
 
 export interface NavGroup {
@@ -22,7 +24,7 @@ const ORDER = ['about', 'stem-saturdays', 'news', 'people', 'stem-ambassadors', 
 
 /**
  * Builds the header menu. Labels and visibility come from the CMS navigation when it is loaded;
- * team, researchers and mentors are grouped under "ადამიანები".
+ * team, researchers and mentors are grouped under "ადამიანები". "About" points at the home page's #about section.
  */
 export function buildNavigation(
   rootPath: string,
@@ -46,7 +48,7 @@ export function buildNavigation(
     kind: 'link',
     key,
     label: cmsNavigation?.find((item) => item.key === key)?.label ?? fallbackLabels[key] ?? key,
-    path: `${rootPath}/${key}`,
+    ...(key === 'about' ? { path: rootPath, fragment: 'about' } : { path: `${rootPath}/${key}` }),
   });
 
   const entries: NavEntry[] = [];

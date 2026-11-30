@@ -1,0 +1,22 @@
+<p class="title" aria-hidden="true">{{ title() }}</p>
+<ul class="chips" role="list" [attr.aria-label]="title()">
+  @for (option of options(); track option.value; let index = $index) {
+    @let style = look(index);
+    <li [style.--tilt.deg]="style.tilt">
+      <button
+        type="button"
+        class="chip"
+        [class.is-light-text]="style.light"
+        [class.is-active]="option.value === value()"
+        [style.background]="style.background"
+        [attr.aria-pressed]="option.value === value()"
+        (click)="valueChange.emit(option.value)"
+      >
+        {{ option.label }}
+        @if (option.count !== null && option.count !== undefined) {
+          <span class="count sd-digits">{{ option.count }}</span>
+        }
+      </button>
+    </li>
+  }
+</ul>

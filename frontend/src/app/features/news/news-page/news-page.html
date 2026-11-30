@@ -1,24 +1,48 @@
 @let copy = text().news;
 
-<sd-page-hero [crumbs]="crumbs()" [title]="copy.title" [lead]="copy.lead">
-  @if (options().length > 1) {
-    <sd-filter-chips [options]="options()" [value]="selected()" (valueChange)="selectCategory($event)" [label]="copy.categories" />
-  }
-</sd-page-hero>
+<sd-page-hero [title]="copy.title" />
 
-<section class="sd-container results" [attr.aria-busy]="news.isLoading()">
-  @if (news.error() && news.items().length === 0) {
-    <sd-error-state [error]="news.error()" (retry)="news.reload()" />
-  } @else if (news.isFirstLoad() && news.items().length === 0) {
-    <sd-loading-state />
-  } @else if (news.items().length === 0) {
-    <sd-empty-state icon="file-text" [title]="copy.empty" />
-  } @else {
-    <ul class="grid" role="list">
-      @for (item of news.items(); track item.slug) {
-        <li><sd-news-card [news]="item" [headingLevel]="2" /></li>
-      }
-    </ul>
-    <sd-load-more [hasMore]="news.hasMore()" [loading]="news.isLoading()" (more)="news.loadMore()" />
-  }
+<section class="sd-container sd-story-layout" [attr.aria-busy]="news.isLoading()">
+  <aside class="sd-story-side">
+    @if (options().length > 1) {
+      <sd-story-filters [title]="copy.sideTitle" [options]="options()" [value]="selected()" (valueChange)="selectCategory($event)" />
+    }
+    <sd-atom-mark class="decor" [size]="150" />
+  </aside>
+
+  <div class="sd-story-main">
+    @if (news.error() && news.items().length === 0) {
+      <sd-error-state [error]="news.error()" (retry)="news.reload()" />
+    } @else if (news.isFirstLoad() && news.items().length === 0) {
+      <sd-loading-state />
+    } @else if (news.items().length === 0) {
+      <sd-empty-state icon="file-text" [title]="copy.empty" />
+    } @else {
+      <sd-story-columns [items]="stories()" [introHeight]="upcoming().length > 0 ? 0.9 : 0">
+        @if (upcoming().length > 0) {
+          <li storyIntro class="upcoming">
+            <p class="badges">
+              <span class="badge">{{ copy.upcomingBadge }}</span>
+              <span class="badge badge--new">{{ copy.upcomingNew }}</span>
+            </p>
+            <h2 class="upcoming-title">{{ copy.upcomingTitle }}</h2>
+            <ul class="upcoming-list" role="list">
+              @for (event of upcoming(); track event.slug) {
+                <li>
+                  <time class="upcoming-date sd-digits" [attr.datetime]="event.startsAt">{{ event.startsAt | sdDate: 'long' : language() }}</time>
+                  –
+                  <a [routerLink]="event.path">{{ event.title }}</a>
+                  @if (event.venue) {
+                    <span class="upcoming-venue">, {{ event.venue }}</span>
+                  }
+                </li>
+              }
+            </ul>
+            <a class="upcoming-more" [routerLink]="project.path('stem-saturdays')">{{ copy.upcomingMore }}</a>
+          </li>
+        }
+      </sd-story-columns>
+      <sd-load-more [hasMore]="news.hasMore()" [loading]="news.isLoading()" (more)="news.loadMore()" />
+    }
+  </div>
 </section>

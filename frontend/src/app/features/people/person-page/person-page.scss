@@ -3,13 +3,11 @@
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 340fr) minmax(0, 804fr);
-  gap: 56px;
+  gap: var(--sd-section-gap);
   align-items: start;
-  padding-bottom: var(--sd-space-88);
 
   @include tablet-down {
     grid-template-columns: 1fr;
-    gap: 40px;
   }
 }
 

@@ -1,25 +1,43 @@
 @let copy = text().resources;
 
-<sd-page-hero [crumbs]="crumbs()" [title]="copy.title" [lead]="copy.lead">
-  <div class="filters">
-    <sd-filter-chips [options]="typeOptions()" [value]="selectedType() ?? 'all'" (valueChange)="selectType($event)" [label]="copy.title" />
-    <sd-search-box class="search" [placeholder]="copy.searchPlaceholder" [value]="q() ?? ''" (search)="search($event)" />
-  </div>
-</sd-page-hero>
-
-<section class="sd-container results" [attr.aria-busy]="resources.isLoading()">
-  @if (resources.error() && resources.items().length === 0) {
-    <sd-error-state [error]="resources.error()" (retry)="resources.reload()" />
-  } @else if (resources.isFirstLoad() && resources.items().length === 0) {
-    <sd-loading-state />
-  } @else if (resources.items().length === 0) {
-    <sd-empty-state icon="archive" [title]="q() ? text().common.noResults : copy.empty" />
-  } @else {
-    <ul class="grid" role="list">
-      @for (resource of resources.items(); track resource.slug) {
-        <li><sd-resource-card [resource]="resource" /></li>
+<section class="sd-container player" [attr.aria-label]="copy.console.label">
+  <!-- Letters rise in one by one, then a blue → pink wave keeps running through them. -->
+  <h1 class="headline" [attr.aria-label]="copy.title">
+    <span class="letters" aria-hidden="true">
+      @for (letter of titleLetters(); track $index) {
+        <span class="letter" [style.--i]="$index">{{ letter }}</span>
       }
-    </ul>
-    <sd-load-more [hasMore]="resources.hasMore()" [loading]="resources.isLoading()" (more)="resources.loadMore()" />
-  }
+    </span>
+    <span class="underline" aria-hidden="true"></span>
+  </h1>
+
+  <sd-resource-console
+    [tabs]="typeOptions()"
+    [tab]="selectedType() ?? 'all'"
+    [items]="resources.items()"
+    [hasMore]="resources.hasMore()"
+    [loading]="resources.isLoading()"
+    (tabChange)="selectType($event)"
+    (loadMore)="resources.loadMore()"
+  />
+</section>
+
+<section class="sd-container sd-story-layout" [attr.aria-busy]="resources.isLoading()">
+  <aside class="sd-story-side">
+    <sd-story-filters [title]="copy.sideTitle" [options]="typeOptions()" [value]="selectedType() ?? 'all'" (valueChange)="selectType($event)" />
+    <sd-search-box [placeholder]="copy.searchPlaceholder" [value]="q() ?? ''" (search)="search($event)" />
+  </aside>
+
+  <div class="sd-story-main">
+    @if (resources.error() && resources.items().length === 0) {
+      <sd-error-state [error]="resources.error()" (retry)="resources.reload()" />
+    } @else if (resources.isFirstLoad() && resources.items().length === 0) {
+      <sd-loading-state />
+    } @else if (resources.items().length === 0) {
+      <sd-empty-state icon="archive" [title]="q() ? text().common.noResults : copy.empty" />
+    } @else {
+      <sd-story-columns [items]="stories()" />
+      <sd-load-more [hasMore]="resources.hasMore()" [loading]="resources.isLoading()" (more)="resources.loadMore()" />
+    }
+  </div>
 </section>

@@ -9,7 +9,7 @@ import { ActionLink } from '../../../shared/ui/action-link/action-link';
 import { AtomMark } from '../../../shared/ui/atom-mark/atom-mark';
 import { DateChip } from '../../../shared/ui/date-chip/date-chip';
 
-/** Home hero: project pill, title + tagline, lead, two actions, brand orbit and next-meeting card. */
+/** Home hero: title + tagline, lead, the main action, brand orbit and next-meeting card. */
 @Component({
   selector: 'sd-home-hero',
   imports: [RouterLink, ActionLink, AtomMark, DateChip],
@@ -24,16 +24,12 @@ export class HomeHero {
 
   readonly hero = input<PageDto | null>(null);
   readonly tagline = input<string | null>(null);
-  readonly projectYears = input('');
   readonly nextEvent = input<EventCardDto | null>(null);
 
   protected readonly title = computed(() => this.hero()?.title ?? this.text().brand.name);
   protected readonly subtitle = computed(() => this.tagline() ?? this.text().brand.tagline);
   protected readonly primary = computed(
     () => this.hero()?.primaryAction ?? { label: this.text().nav.stemSaturdays, url: this.project.path('stem-saturdays') },
-  );
-  protected readonly secondary = computed(
-    () => this.hero()?.secondaryAction ?? { label: this.text().nav.about, url: this.project.path('about') },
   );
   protected readonly nextEventTime = computed(() => this.dates.format(this.nextEvent()?.startsAt, 'time'));
   protected readonly registrationOpen = computed(() => !!this.nextEvent()?.registrationUrl);

@@ -1,0 +1,24 @@
+:host {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sd-section-gap);
+  align-items: start;
+}
+
+:host(.is-single) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sd-section-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  // The staggered start of the right column.
+  & + & {
+    padding-top: 120px;
+  }
+}

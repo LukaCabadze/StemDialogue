@@ -6,7 +6,6 @@ import { LanguageService } from '../../../core/i18n/language.service';
 import { EventCardDto, PersonDetailDto } from '../../../core/models';
 import { ProjectContext } from '../../../core/project/project-context.service';
 import { SeoService } from '../../../core/seo/seo.service';
-import { Breadcrumbs, Crumb } from '../../../shared/ui/breadcrumbs/breadcrumbs';
 import { ErrorState } from '../../../shared/ui/error-state/error-state';
 import { EventRow } from '../../../shared/ui/event-row/event-row';
 import { LoadingState } from '../../../shared/ui/loading-state/loading-state';
@@ -21,7 +20,6 @@ type PeopleSection = 'team' | 'researchers' | 'mentors';
 @Component({
   selector: 'sd-person-page',
   imports: [
-    Breadcrumbs,
     ErrorState,
     EventRow,
     LoadingState,
@@ -55,18 +53,6 @@ export class PersonPage {
   protected readonly events = computed<readonly EventCardDto[]>(() => {
     const person = this.data();
     return person ? [...person.upcomingEvents, ...person.pastEvents] : [];
-  });
-
-  protected readonly crumbs = computed<readonly Crumb[]>(() => {
-    const nav = this.text().nav;
-    const section = this.section();
-    const sectionLabel = section === 'researchers' ? nav.researchers : section === 'mentors' ? nav.mentors : nav.team;
-    return [
-      { label: nav.home, path: this.project.rootPath() },
-      { label: nav.people },
-      { label: sectionLabel, path: this.project.path(section) },
-      { label: this.data()?.fullName ?? '' },
-    ];
   });
 
   constructor() {

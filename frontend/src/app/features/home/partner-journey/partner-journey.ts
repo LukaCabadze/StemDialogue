@@ -67,9 +67,12 @@ export class PartnerJourney {
   private readonly partners = computed(() => {
     const funding = this.funding();
     const copy = this.text().partners;
+    // The lead university (BTU) opens the journey, then the funder, then the other universities.
+    const [lead, ...otherPartners] = funding.partners;
     return [
+      ...(lead ? [{ partner: lead, roleLabel: copy.universities }] : []),
       ...funding.funders.map((partner) => ({ partner, roleLabel: copy.funder })),
-      ...funding.partners.map((partner) => ({ partner, roleLabel: copy.universities })),
+      ...otherPartners.map((partner) => ({ partner, roleLabel: copy.universities })),
       ...funding.supporters.map((partner) => ({ partner, roleLabel: copy.supporters })),
     ];
   });

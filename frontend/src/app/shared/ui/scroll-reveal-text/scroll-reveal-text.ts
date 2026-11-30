@@ -79,8 +79,16 @@ export class ScrollRevealText {
       if (rect.height === 0) {
         return; // Not in the document yet.
       }
-      const travelled = viewport * START - rect.top;
-      const distance = (rect.height - viewport + viewport * START) * READ_SHARE;
+      // The wave starts at the track's resting position (so it is at 0 on page load when the
+      // track sits near the top of the page) or at START for tracks further down the page.
+      const pageTop = rect.top + this.scroll.y();
+      const startTop = Math.min(pageTop, viewport * START);
+      const stage = this.host.nativeElement.querySelector<HTMLElement>('.stage');
+      const stageHeight = stage?.offsetHeight ?? viewport;
+      const pinTop = stage ? parseFloat(getComputedStyle(stage).top) || 0 : 0;
+      // Reading spans the scroll from startTop until the pinned stage is about to scroll away.
+      const travelled = startTop - rect.top;
+      const distance = (rect.height - stageHeight + (startTop - pinTop)) * READ_SHARE;
       this.progress.set(Math.min(1, Math.max(0, travelled / Math.max(1, distance))));
     });
   }

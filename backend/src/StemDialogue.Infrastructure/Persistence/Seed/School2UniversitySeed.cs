@@ -97,7 +97,7 @@ internal static class School2UniversitySeed
         home.PrimaryActionLabel = T("უახლოესი შეხვედრები", "Upcoming meetings");
         home.PrimaryActionUrl = root + "/stem-saturdays";
         home.SecondaryActionLabel = T("პროექტის შესახებ", "About the project");
-        home.SecondaryActionUrl = root + "/about";
+        home.SecondaryActionUrl = root + "#about";
         yield return home;
 
         var about = Page(

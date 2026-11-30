@@ -1,36 +1,118 @@
 @use 'mixins' as *;
 
-.filters {
+// The animated title, then the console spanning 80% of the page width (full width on small screens).
+.player {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--sd-space-16);
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
+  padding-top: var(--sd-section-gap);
 }
 
-.search {
-  flex: 0 1 340px;
+// ---------- Headline ----------
+.headline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 var(--sd-space-32);
+  font-size: clamp(40px, 6.5vw, 92px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sd-blue);
 
-  @include mobile {
-    flex-basis: 100%;
+  // Georgian stays in regular letters (uppercase would switch it to Mtavruli).
+  &:lang(ka) {
+    letter-spacing: 0.03em;
+    text-transform: none;
   }
 }
 
-.results {
-  padding-block: var(--sd-space-48) var(--sd-space-88);
+.letters {
+  display: flex;
+  white-space: pre;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--sd-space-24);
-  margin: 0;
+// Each letter rises in, then takes part in a colour wave that runs left to right.
+.letter {
+  display: inline-block;
+  opacity: 0;
+  animation:
+    letter-in 600ms cubic-bezier(0.2, 0.9, 0.3, 1.3) calc(var(--i) * 70ms) forwards,
+    letter-wave 3.2s ease-in-out calc(900ms + var(--i) * 120ms) infinite;
+}
+
+.underline {
+  width: 1.6em;
+  height: 0.12em;
+  min-height: 6px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--sd-blue), var(--sd-pink), #ffc83d, var(--sd-blue));
+  background-size: 300% 100%;
+  transform: scaleX(0);
+  animation:
+    underline-in 700ms ease-out 500ms forwards,
+    underline-flow 4s linear 1.2s infinite;
+}
+
+@keyframes letter-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.6em) scale(0.6) rotate(-8deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes letter-wave {
+  0%,
+  60%,
+  100% {
+    color: var(--sd-blue);
+    transform: none;
+  }
+
+  20% {
+    color: var(--sd-pink);
+    transform: translateY(-0.12em);
+  }
+
+  40% {
+    color: var(--sd-blue-deep);
+    transform: none;
+  }
+}
+
+@keyframes underline-in {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes underline-flow {
+  to {
+    background-position: 300% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter,
+  .underline {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
+// ---------- Console ----------
+sd-resource-console {
+  width: 80vw;
 
   @include tablet-down {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  @include mobile {
-    grid-template-columns: 1fr;
+    width: 100%;
   }
 }

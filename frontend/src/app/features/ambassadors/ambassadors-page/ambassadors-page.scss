@@ -1,23 +1,17 @@
 @use 'mixins' as *;
 
-.manifesto {
-  padding-block: 24px 96px;
-
-  @include tablet-down {
-    padding-block: 72px 88px;
-  }
-}
-
 .body {
   max-width: 720px;
-  margin: 56px auto 0;
+  margin: var(--sd-section-gap) auto 0;
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--sd-space-24);
+  // Extra room between rows and on top for the paper clips that stick out above each card.
+  gap: 60px var(--sd-space-24);
   margin: 0;
+  padding-top: 36px;
 
   @include tablet-down {
     grid-template-columns: repeat(2, minmax(0, 1fr));

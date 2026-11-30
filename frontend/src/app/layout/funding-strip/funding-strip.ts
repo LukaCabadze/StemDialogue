@@ -27,7 +27,7 @@ export class FundingStrip {
   private readonly project = inject(ProjectContext);
   protected readonly text = inject(LanguageService).text;
 
-  protected readonly aboutPath = computed(() => this.project.path('about'));
+  protected readonly homePath = this.project.rootPath;
   protected readonly funderParts = computed(() =>
     this.join(
       this.site.funders().map((partner) => partner.name),

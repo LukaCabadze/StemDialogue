@@ -8,7 +8,6 @@ import { ProjectContext } from '../../../core/project/project-context.service';
 import { SeoService } from '../../../core/seo/seo.service';
 import { coverVariantFor } from '../../../core/util/cover-variant';
 import { SdDatePipe } from '../../../shared/pipes/sd-date.pipe';
-import { Breadcrumbs } from '../../../shared/ui/breadcrumbs/breadcrumbs';
 import { CoverArt } from '../../../shared/ui/cover-art/cover-art';
 import { ErrorState } from '../../../shared/ui/error-state/error-state';
 import { GalleryGrid } from '../../../shared/ui/gallery-grid/gallery-grid';
@@ -19,7 +18,7 @@ import { ShareButtons } from '../../../shared/ui/share-buttons/share-buttons';
 /** One school initiative run by STEM Ambassadors. */
 @Component({
   selector: 'sd-activity-detail-page',
-  imports: [Breadcrumbs, CoverArt, ErrorState, GalleryGrid, LoadingState, RichText, SdDatePipe, ShareButtons],
+  imports: [CoverArt, ErrorState, GalleryGrid, LoadingState, RichText, SdDatePipe, ShareButtons],
   templateUrl: './activity-detail-page.html',
   styleUrl: './activity-detail-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -44,11 +43,6 @@ export class ActivityDetailPage {
     this.detail.hasValue() ? this.detail.value() : null,
   );
   protected readonly variant = computed(() => coverVariantFor(this.slug(), 1));
-  protected readonly crumbs = computed(() => [
-    { label: this.text().nav.home, path: this.project.rootPath() },
-    { label: this.text().ambassadors.title, path: this.project.path('stem-ambassadors') },
-    { label: this.data()?.activity.title ?? '' },
-  ]);
 
   constructor() {
     effect(() => {

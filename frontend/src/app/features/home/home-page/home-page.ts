@@ -1,92 +1,59 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject } from '@angular/core';
-import { rxResource } from '@angular/core/rxjs-interop';
+import { DOCUMENT } from '@angular/common';
+import { ChangeDetectionStrategy, Component, Injector, afterNextRender, computed, effect, inject } from '@angular/core';
+import { rxResource, toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute } from '@angular/router';
 
-import { EventsApi } from '../../../core/api/events.api';
 import { HomeApi } from '../../../core/api/home.api';
+import { PagesApi } from '../../../core/api/pages.api';
 import { LanguageService } from '../../../core/i18n/language.service';
-import { HomeDto } from '../../../core/models';
+import { AboutDto, HomeDto } from '../../../core/models';
 import { ProjectContext } from '../../../core/project/project-context.service';
 import { SeoService } from '../../../core/seo/seo.service';
 import { SiteStore } from '../../../core/site/site.store';
 import { ErrorState } from '../../../shared/ui/error-state/error-state';
 import { LoadingState } from '../../../shared/ui/loading-state/loading-state';
 import { HomeAbout } from '../home-about/home-about';
-import { HomeAmbassadors } from '../home-ambassadors/home-ambassadors';
-import { HomeArchive } from '../home-archive/home-archive';
-import { HomeFeatured } from '../home-featured/home-featured';
 import { HomeHero } from '../home-hero/home-hero';
-import { HomeNews } from '../home-news/home-news';
 import { HomePartners } from '../home-partners/home-partners';
-import { HomePeople } from '../home-people/home-people';
-import { HomeUpcoming } from '../home-upcoming/home-upcoming';
 
-type NumberedSection = 'about' | 'upcoming' | 'news' | 'archive' | 'people' | 'ambassadors' | 'partners';
-
-/** Project home page: loads the home blocks and lays out the sections, numbering only visible ones. */
+/**
+ * Project home page: the hero, "about the project" (`#about`) and the partners journey (`#partners`).
+ * Content with a page of its own (STEM Saturdays, news, resources, people, ambassadors) is reached
+ * from the navigation instead of being repeated here.
+ */
 @Component({
   selector: 'sd-home-page',
-  imports: [
-    ErrorState,
-    LoadingState,
-    HomeAbout,
-    HomeAmbassadors,
-    HomeArchive,
-    HomeFeatured,
-    HomeHero,
-    HomeNews,
-    HomePartners,
-    HomePeople,
-    HomeUpcoming,
-  ],
+  imports: [ErrorState, LoadingState, HomeAbout, HomeHero, HomePartners],
   templateUrl: './home-page.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomePage {
   private readonly homeApi = inject(HomeApi);
-  private readonly eventsApi = inject(EventsApi);
+  private readonly pagesApi = inject(PagesApi);
   private readonly seo = inject(SeoService);
   private readonly language = inject(LanguageService).language;
-  protected readonly project = inject(ProjectContext);
+  private readonly project = inject(ProjectContext);
+  private readonly document = inject(DOCUMENT);
+  private readonly injector = inject(Injector);
+  private readonly fragment = toSignal(inject(ActivatedRoute).fragment, { initialValue: null });
   protected readonly site = inject(SiteStore);
+  private scrolledTo: string | null = null;
 
   protected readonly home = rxResource({
     params: () => ({ slug: this.project.slug(), language: this.language() }),
     stream: ({ params }) => this.homeApi.getHome(params.slug),
   });
 
-  /** Disciplines for the "fields" card come from the event filter facets. */
-  private readonly filters = rxResource({
+  private readonly about = rxResource({
     params: () => ({ slug: this.project.slug(), language: this.language() }),
-    stream: ({ params }) => this.eventsApi.filters(params.slug),
+    stream: ({ params }) => this.pagesApi.getAbout(params.slug),
   });
 
-  protected readonly disciplines = computed(() => (this.filters.hasValue() ? this.filters.value().disciplines : []));
   protected readonly data = computed<HomeDto | null>(() => (this.home.hasValue() ? this.home.value() : null));
-
-  /** "01", "02", … assigned in page order to the sections that actually render. */
-  protected readonly sectionIndex = computed<Readonly<Partial<Record<NumberedSection, string>>>>(() => {
-    const home = this.data();
-    if (!home) {
-      return {};
-    }
-    const visible: readonly [NumberedSection, boolean][] = [
-      ['about', !!home.about],
-      ['upcoming', true],
-      ['news', home.latestNews.length > 0],
-      ['archive', !home.archive.isEmpty],
-      ['people', home.people.length > 0],
-      ['ambassadors', !!home.ambassadors],
-      ['partners', home.funding.funders.length + home.funding.partners.length > 0],
-    ];
-    const result: Partial<Record<NumberedSection, string>> = {};
-    let counter = 0;
-    for (const [key, shown] of visible) {
-      if (shown) {
-        counter += 1;
-        result[key] = counter.toString().padStart(2, '0');
-      }
-    }
-    return result;
+  protected readonly aboutData = computed<AboutDto | null>(() => (this.about.hasValue() ? this.about.value() : null));
+  protected readonly hasPartners = computed(() => {
+    const funding = this.data()?.funding;
+    return !!funding && funding.funders.length + funding.partners.length > 0;
   });
 
   constructor() {
@@ -95,6 +62,16 @@ export class HomePage {
       if (home) {
         this.seo.apply(home.seo);
       }
+    });
+
+    // The router scrolls to #about / #partners before the sections exist; scroll once they render.
+    effect(() => {
+      const fragment = this.fragment();
+      if (!fragment || fragment === this.scrolledTo || !this.data() || (fragment === 'about' && !this.aboutData())) {
+        return;
+      }
+      this.scrolledTo = fragment;
+      afterNextRender(() => this.document.getElementById(fragment)?.scrollIntoView(), { injector: this.injector });
     });
   }
 }

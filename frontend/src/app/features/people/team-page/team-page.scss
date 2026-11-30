@@ -37,10 +37,5 @@
 .body {
   display: flex;
   flex-direction: column;
-  gap: 72px;
-  padding-block: var(--sd-space-48) var(--sd-space-88);
-
-  @include mobile {
-    gap: 48px;
-  }
+  gap: var(--sd-section-gap);
 }

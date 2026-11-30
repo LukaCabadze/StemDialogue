@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 
 import { LanguageService } from '../../../core/i18n/language.service';
 import { isExternalUrl } from '../../../core/util/external-url';
+import { splitInternalUrl } from '../../../core/util/internal-link';
 import { Icon } from '../icon/icon';
 
 export type ActionLinkVariant = 'primary' | 'secondary' | 'text';
@@ -27,6 +28,7 @@ export class ActionLink {
   readonly block = input(false);
 
   protected readonly external = computed(() => isExternalUrl(this.url()));
+  protected readonly internal = computed(() => splitInternalUrl(this.url()));
   protected readonly classes = computed(() => {
     const variant = this.variant();
     if (variant === 'text') {

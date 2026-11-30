@@ -1,9 +1,5 @@
 @use 'mixins' as *;
 
-.page {
-  padding-bottom: var(--sd-space-88);
-}
-
 .related {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

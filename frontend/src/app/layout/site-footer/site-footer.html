@@ -35,8 +35,8 @@
     <nav class="column" [attr.aria-label]="copy.footer.project">
       <h2 class="heading">{{ copy.footer.project }}</h2>
       <ul role="list">
-        @for (link of projectLinks(); track link.path) {
-          <li><a [routerLink]="link.path">{{ link.label }}</a></li>
+        @for (link of projectLinks(); track link.label) {
+          <li><a [routerLink]="link.path" [fragment]="link.fragment">{{ link.label }}</a></li>
         }
       </ul>
     </nav>

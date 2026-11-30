@@ -5,7 +5,7 @@ import { Icon } from '../icon/icon';
 
 export type SectionHeaderTone = 'light' | 'dark';
 
-/** "0N · overline", H2 title, optional lead, and an optional "see all →" link on the right. */
+/** H2 title, optional lead, and an optional "see all →" link on the right. */
 @Component({
   selector: 'sd-section-header',
   imports: [RouterLink, Icon],
@@ -17,8 +17,6 @@ export type SectionHeaderTone = 'light' | 'dark';
   },
 })
 export class SectionHeader {
-  readonly index = input<string | null>(null);
-  readonly overline = input.required<string>();
   readonly title = input.required<string>();
   readonly lead = input<string | null>(null);
   readonly linkLabel = input<string | null>(null);

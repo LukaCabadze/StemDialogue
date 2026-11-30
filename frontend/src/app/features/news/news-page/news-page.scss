@@ -1,20 +1,91 @@
 @use 'mixins' as *;
 
-.results {
-  padding-block: var(--sd-space-48) var(--sd-space-88);
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--sd-space-24);
-  margin: 0;
+.decor {
+  align-self: flex-start;
 
   @include tablet-down {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: none;
   }
+}
 
-  @include mobile {
-    grid-template-columns: 1fr;
+// "Upcoming meetings" opens the left column: a short list of the next STEM Saturdays.
+.upcoming {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--sd-blue-deep);
+}
+
+.badges {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+}
+
+.badge {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #e4dbff;
+  font-size: 12px;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sd-violet);
+
+  &--new {
+    border-radius: var(--sd-radius-pill);
+    background: var(--sd-blue-deep);
+    font-style: normal;
+    color: var(--sd-on-brand);
+  }
+}
+
+.upcoming-title {
+  margin: 0;
+  font-size: clamp(24px, 2.3vw, 32px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.upcoming-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  line-height: 1.5;
+
+  a {
+    font-weight: 700;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.upcoming-date {
+  font-style: italic;
+  font-weight: 700;
+  color: var(--sd-pink-text);
+}
+
+.upcoming-venue {
+  color: var(--sd-muted);
+}
+
+.upcoming-more {
+  align-self: flex-start;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  &:hover {
+    color: var(--sd-pink-text);
   }
 }

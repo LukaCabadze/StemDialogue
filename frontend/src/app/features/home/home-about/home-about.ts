@@ -1,30 +1,24 @@
 import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 
 import { LanguageService } from '../../../core/i18n/language.service';
-import { AboutTeaserDto, TermDto } from '../../../core/models';
-import { Icon } from '../../../shared/ui/icon/icon';
-import { IconName } from '../../../shared/ui/icon/icon-paths';
-import { Pill } from '../../../shared/ui/pill/pill';
-import { SectionHeader } from '../../../shared/ui/section-header/section-header';
+import { AboutDto } from '../../../core/models';
+import { RichText } from '../../../shared/ui/rich-text/rich-text';
+import { MilestoneTimeline } from '../milestone-timeline/milestone-timeline';
 
-/** "01 · About": goal / audience / fields cards and the four-step milestone strip. */
+/**
+ * "About the project" on the home page (`#about`): heading, CMS body, the four story chapters that
+ * slide in on scroll, and the clickable stage timeline beside them.
+ */
 @Component({
   selector: 'sd-home-about',
-  imports: [Icon, Pill, SectionHeader],
+  imports: [MilestoneTimeline, RichText],
   templateUrl: './home-about.html',
   styleUrl: './home-about.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { id: 'about' },
 })
 export class HomeAbout {
   protected readonly text = inject(LanguageService).text;
 
-  readonly about = input.required<AboutTeaserDto>();
-  readonly disciplines = input<readonly TermDto[]>([]);
-  readonly index = input('01');
-
-  protected readonly icons: Readonly<Record<'goal' | 'audience' | 'directions', IconName>> = {
-    goal: 'target',
-    audience: 'users',
-    directions: 'compass',
-  };
+  readonly about = input.required<AboutDto>();
 }

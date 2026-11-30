@@ -1,5 +1,14 @@
 @let item = activity();
 
+<!-- Paper clip pinching the top edge: the back wire sits under the card, the front wire over it. -->
+<svg class="clip clip--back" viewBox="0 0 24 64" aria-hidden="true" [style]="clipStyle()">
+  <path d="M8 20v28a4 4 0 0 0 8 0V10a6 6 0 0 0-12 0v42a8 8 0 0 0 16 0V20" />
+</svg>
+<svg class="clip clip--front" viewBox="0 0 24 64" aria-hidden="true" [style]="clipStyle()">
+  <path d="M16 10a6 6 0 0 0-12 0v42a8 8 0 0 0 16 0V20" />
+  <path class="shine" d="M16 10a6 6 0 0 0-12 0v42a8 8 0 0 0 16 0V20" />
+</svg>
+
 <article class="card">
   <div class="cover">
     <sd-cover-art [variant]="variant()" [image]="item.cover" />

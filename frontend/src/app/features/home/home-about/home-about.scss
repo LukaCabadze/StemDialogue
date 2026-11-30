@@ -1,78 +1,124 @@
 @use 'mixins' as *;
 
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--sd-space-24);
-  margin: 0;
-
-  @include tablet-down {
-    grid-template-columns: 1fr;
-  }
+:host {
+  display: block;
+  // The sticky header covers the top of the page when the section is reached by its #about link.
+  scroll-margin-top: calc(var(--sd-header-height) + 16px);
 }
 
-.card {
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sd-section-gap);
+}
+
+.intro {
   display: flex;
   flex-direction: column;
   gap: var(--sd-space-12);
-  padding: 28px;
-  border: 1px solid var(--sd-border);
-  border-radius: var(--sd-radius-card);
-  background: var(--sd-page);
-}
+  max-width: 760px;
 
-.icon-box {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  margin-bottom: var(--sd-space-4);
-  border-radius: var(--sd-radius-md);
-  background: var(--sd-blue-tint);
-  color: var(--sd-blue);
-}
-
-.milestones {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: var(--sd-space-24) 0 0;
-  overflow: hidden;
-  border: 1px solid var(--sd-border);
-  border-radius: var(--sd-radius-card);
-  background: var(--sd-page);
-
-  @include tablet-down {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  @include mobile {
-    grid-template-columns: 1fr;
+  // The heading block rises into place as the section scrolls in.
+  @supports (animation-timeline: view()) {
+    animation: chapter-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
   }
 }
 
-.milestone {
+// Both columns are as tall as the timeline, so the story runs down to the last stage.
+.layout {
+  align-items: stretch;
+}
+
+.story {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 20px var(--sd-space-24);
+  gap: var(--sd-section-gap);
+}
 
-  & + & {
-    border-left: 1px solid var(--sd-border);
+.chapters {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 
-    @include mobile {
-      border-left: 0;
-      border-top: 1px solid var(--sd-border);
-    }
-  }
+.chapter {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 24px;
+  border-top: 1px solid var(--sd-border);
 
-  &.is-current {
-    background: var(--sd-blue-tint);
+  // Each chapter slides in as it scrolls into view (browsers without scroll timelines show it as is).
+  @supports (animation-timeline: view()) {
+    animation: chapter-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 70%;
   }
 }
 
-.period {
-  font-size: 12px;
+.chapter-label {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0;
+  font-size: 14px;
   font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--sd-pink-text);
+}
+
+.chapter-number {
+  font-size: 22px;
+  letter-spacing: 0;
+  color: var(--sd-pink);
+}
+
+.chapter-text {
+  margin: 0;
+  font-size: clamp(24px, 2vw, 32px);
+  font-weight: 700;
+  line-height: 1.38;
+  letter-spacing: -0.015em;
+  color: var(--sd-ink);
+}
+
+.timeline-column {
+  // When the story is the taller column, the timeline stays in view beside it.
+  > .timeline-sticky {
+    position: sticky;
+    top: calc(var(--sd-header-height) + 24px);
+  }
+}
+
+.timeline-hint {
+  margin: 0 0 16px 40px;
+  font-size: 13px;
+  color: var(--sd-muted);
+}
+
+@keyframes chapter-in {
+  from {
+    opacity: 0.15;
+    transform: translateY(48px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro,
+  .chapter {
+    animation: none;
+  }
 }

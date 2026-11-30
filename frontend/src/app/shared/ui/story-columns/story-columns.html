@@ -1,0 +1,15 @@
+@let all = columns();
+
+<ul class="column" role="list">
+  <ng-content select="[storyIntro]" />
+  @for (entry of all[0]; track entry.item.key) {
+    <li><sd-story-card [item]="entry.item" [fallbackRatio]="entry.fallbackRatio" /></li>
+  }
+</ul>
+@if (all.length > 1) {
+  <ul class="column" role="list">
+    @for (entry of all[1]; track entry.item.key) {
+      <li><sd-story-card [item]="entry.item" [fallbackRatio]="entry.fallbackRatio" /></li>
+    }
+  </ul>
+}

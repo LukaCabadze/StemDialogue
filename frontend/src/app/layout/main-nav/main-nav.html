@@ -28,6 +28,11 @@
             }
           </ul>
         </li>
+      } @else if (entry.fragment) {
+        <!-- A section of another page: never marked as the current page. -->
+        <li class="item">
+          <a class="link" [routerLink]="entry.path" [fragment]="entry.fragment" (click)="followLink()">{{ entry.label }}</a>
+        </li>
       } @else {
         <li class="item">
           <a

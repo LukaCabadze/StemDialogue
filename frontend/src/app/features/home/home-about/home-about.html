@@ -1,52 +1,38 @@
-@let copy = text().home;
-@let teaser = about();
+@let copy = text();
+@let item = about();
 
-<section class="sd-section" aria-labelledby="home-about-title">
-  <div class="sd-container">
-    <sd-section-header
-      [index]="index()"
-      [overline]="copy.aboutOverline"
-      [title]="teaser.title"
-      [linkLabel]="copy.aboutLink"
-      [linkPath]="teaser.path"
-      headingId="home-about-title"
-    />
+<section class="sd-container about" aria-labelledby="home-about-title">
+  <header class="intro">
+    <h2 id="home-about-title" class="sd-h1">{{ item.page.title }}</h2>
+    @if (item.page.lead) {
+      <p class="sd-lead">{{ item.page.lead }}</p>
+    }
+  </header>
 
-    <ul class="cards" role="list">
-      <li class="card">
-        <span class="icon-box"><sd-icon [name]="icons.goal" [size]="20" /></span>
-        <h3 class="sd-h3">{{ copy.goalTitle }}</h3>
-        <p class="sd-body">{{ teaser.lead }}</p>
-      </li>
-      <li class="card">
-        <span class="icon-box"><sd-icon [name]="icons.audience" [size]="20" /></span>
-        <h3 class="sd-h3">{{ copy.audienceTitle }}</h3>
-        <p class="sd-body">{{ copy.audienceText }}</p>
-      </li>
-      <li class="card">
-        <span class="icon-box"><sd-icon [name]="icons.directions" [size]="20" /></span>
-        <h3 class="sd-h3">{{ copy.directionsTitle }}</h3>
-        <ul class="sd-pill-row" role="list">
-          @for (term of disciplines(); track term.slug) {
-            <li><sd-pill>{{ term.name }}</sd-pill></li>
-          } @empty {
-            @for (item of copy.stemLetters; track item.letter) {
-              <li><sd-pill>{{ item.label }}</sd-pill></li>
-            }
-          }
-        </ul>
-      </li>
-    </ul>
-
-    @if (teaser.milestones.length > 0) {
-      <ol class="milestones" role="list">
-        @for (milestone of teaser.milestones; track milestone.id) {
-          <li class="milestone" [class.is-current]="milestone.state === 'Current'" [class.is-done]="milestone.state === 'Done'">
-            <span class="period sd-digits">{{ milestone.periodLabel }}</span>
-            <span class="sd-h4">{{ milestone.title }}</span>
+  <div class="sd-detail-grid layout">
+    <div class="story">
+      @if (item.page.bodyHtml) {
+        <sd-rich-text size="large" [html]="item.page.bodyHtml" />
+      }
+      <ol class="chapters" role="list" [attr.aria-label]="copy.about.storyLabel">
+        @for (chapter of copy.about.story; track $index) {
+          <li class="chapter">
+            <p class="chapter-label">
+              <span class="sd-digits chapter-number">{{ ('0' + ($index + 1)).slice(-2) }}</span>
+              {{ chapter.title }}
+            </p>
+            <p class="chapter-text">{{ chapter.text }}</p>
           </li>
         }
       </ol>
+    </div>
+    @if (item.milestones.length > 0) {
+      <aside class="timeline-column" [attr.aria-label]="copy.about.timelineHint">
+        <div class="timeline-sticky">
+          <p class="timeline-hint">{{ copy.about.timelineHint }}</p>
+          <sd-milestone-timeline [milestones]="item.milestones" />
+        </div>
+      </aside>
     }
   </div>
 </section>

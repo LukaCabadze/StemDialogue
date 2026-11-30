@@ -1,0 +1,437 @@
+// Positions are percentages of the console picture (1764 × 767), measured from the image.
+// The screen covers the inner, darker part of the bezel so the video gets as much room as possible.
+$screen-left: 19.16%;
+$screen-top: 7.82%;
+$screen-width: 61.62%;
+$screen-height: 83.83%;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sd-space-24);
+  align-items: center;
+  width: 100%;
+  border-radius: var(--sd-radius-xl);
+  outline: none;
+
+  &:focus-visible .device {
+    box-shadow: var(--sd-focus-ring);
+  }
+}
+
+.device {
+  position: relative;
+  width: 100%;
+  border-radius: 9% / 21%;
+  filter: drop-shadow(0 28px 44px rgb(8 69 181 / 26%));
+
+  // A filter would trap the fixed-position fallback screen inside the console.
+  &:has(.is-expanded) {
+    filter: none;
+  }
+}
+
+.body {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  pointer-events: none;
+}
+
+// ---------- Screen ----------
+.screen {
+  position: absolute;
+  top: $screen-top;
+  left: $screen-left;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  // Never wider than the screen: long tab names and titles shrink / ellipsize instead.
+  grid-template-columns: minmax(0, 1fr);
+  width: $screen-width;
+  height: $screen-height;
+  overflow: hidden;
+  container-type: inline-size;
+  border-radius: 0.6cqw;
+  background:
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 3%) 0 1px, transparent 1px 3px),
+    radial-gradient(circle at 30% 20%, #16244a 0%, #060b1c 70%);
+  color: #e8f0ff;
+  font-size: clamp(10px, 1.9cqw, 17px);
+
+  // X: the screen alone, as large as the display allows (native, or fixed over the page where
+  // the browser has no full-screen API).
+  &.is-expanded {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+  }
+
+  &:fullscreen,
+  &.is-expanded {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    font-size: clamp(12px, 1.4cqw, 22px);
+  }
+}
+
+.tabs {
+  display: flex;
+  gap: 1.2cqw;
+  align-items: center;
+  padding: 0.9cqw 1.6cqw;
+}
+
+// Shared look of the on-screen buttons.
+%screen-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline: 2px solid #ffc83d;
+    outline-offset: 2px;
+  }
+}
+
+.arrow {
+  @extend %screen-button;
+
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  min-width: 2.2em;
+  min-height: 2.2em;
+  border-radius: 0.5em;
+  color: #ffc83d;
+  transition: background-color 120ms ease;
+
+  &:hover {
+    background: rgb(255 200 61 / 16%);
+  }
+
+  &:active {
+    background: rgb(255 200 61 / 30%);
+  }
+}
+
+.close {
+  @extend %screen-button;
+
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 2.4em;
+  height: 2.4em;
+  margin-left: 0.6em;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 14%);
+  font-size: 1.1em;
+  font-weight: 700;
+  color: #fff;
+
+  &:hover {
+    background: #ec367e;
+  }
+}
+
+.tab-list {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 1.2cqw;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+}
+
+.tab-list li {
+  display: flex;
+  min-width: 0;
+}
+
+.tab {
+  @extend %screen-button;
+
+  overflow: hidden;
+  max-width: 100%;
+  flex-shrink: 1;
+  min-width: 0;
+  text-overflow: ellipsis;
+  padding: 0.2em 0.9em;
+  border-radius: 99px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #8ea3cc;
+
+  &:hover:not(.is-active) {
+    color: #e8f0ff;
+  }
+
+  &.is-active {
+    background: #ffc83d;
+    color: #10183a;
+  }
+}
+
+// The video fills the whole middle of the screen; players letterbox it to 16:9 themselves.
+.view {
+  position: relative;
+  overflow: hidden;
+  background: #000;
+}
+
+.player,
+.still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.poster {
+  @extend %screen-button;
+
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  &:hover .play,
+  &:focus-visible .play {
+    transform: translate(-50%, -50%) scale(1.08);
+    box-shadow: 0 0 0 0.8cqw rgb(255 255 255 / 30%), 0 1cqw 3cqw rgb(0 0 0 / 50%);
+  }
+}
+
+.play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(44px, 11cqw, 110px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ec367e;
+  box-shadow: 0 1cqw 3cqw rgb(0 0 0 / 45%);
+  transform: translate(-50%, -50%);
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease;
+
+  // Triangle.
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 54%;
+    border-style: solid;
+    border-width: 0.9em 0 0.9em 1.5em;
+    border-color: transparent transparent transparent #fff;
+    font-size: clamp(8px, 1.7cqw, 18px);
+    transform: translate(-50%, -50%);
+  }
+}
+
+.message {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  margin: 0;
+  padding: 3cqw;
+  font-size: 1.2em;
+  text-align: center;
+  color: #8ea3cc;
+}
+
+.status {
+  display: flex;
+  gap: 1.4cqw;
+  align-items: center;
+  min-height: 2.6em;
+  padding: 0.6cqw 1.6cqw;
+}
+
+.counter {
+  flex-shrink: 0;
+  padding: 0.1em 0.7em;
+  border-radius: 99px;
+  background: #ec367e;
+  font-weight: 700;
+  color: #fff;
+}
+
+.title {
+  overflow: hidden;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+// ---------- Buttons over the picture ----------
+.key {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition:
+    background-color 120ms ease,
+    box-shadow 120ms ease,
+    transform 120ms ease;
+
+  &:hover {
+    box-shadow:
+      0 0 0 3px rgb(255 255 255 / 55%),
+      0 0 14px 4px rgb(255 255 255 / 45%),
+      0 8px 18px rgb(3 12 45 / 55%);
+  }
+
+  &:active,
+  &.is-pressed {
+    box-shadow:
+      0 0 0 3px rgb(255 255 255 / 40%),
+      inset 0 3px 8px rgb(0 0 0 / 45%);
+    transform: translate(-50%, -50%) scale(0.93);
+  }
+
+  &:focus-visible {
+    outline: 3px solid #ffc83d;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+// D-pad: four separate arrow keys.
+.key--pad {
+  width: 4.2%;
+  aspect-ratio: 1;
+  border-radius: 22%;
+}
+
+.key--up {
+  top: 51%;
+  left: 7.9%;
+}
+
+.key--down {
+  top: 63.6%;
+  left: 7.95%;
+}
+
+.key--left {
+  top: 57.8%;
+  left: 4.9%;
+}
+
+.key--right {
+  top: 57.7%;
+  left: 10.9%;
+}
+
+// Face buttons (Y on top, X left, B right, A bottom).
+.key--face {
+  width: 3.9%;
+  aspect-ratio: 1;
+}
+
+.key--y {
+  top: 24.2%;
+  left: 91.6%;
+}
+
+.key--x {
+  top: 32.1%;
+  left: 88.25%;
+}
+
+.key--b {
+  top: 32.2%;
+  left: 94.9%;
+}
+
+.key--a {
+  top: 40%;
+  left: 91.6%;
+}
+
+// ---------- Legend ----------
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--sd-muted);
+}
+
+kbd {
+  display: inline-block;
+  min-width: 36px;
+  margin-right: 6px;
+  padding: 4px 10px;
+  border: 2px solid var(--sd-blue-deep);
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 var(--sd-blue-deep);
+  font-family: var(--sd-font-digits);
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--sd-blue-deep);
+}
+
+// Colours of the buttons on the console.
+.kbd--a {
+  background: #1f9d45;
+  color: #fff;
+}
+
+.kbd--b {
+  background: #e8413a;
+  color: #fff;
+}
+
+.kbd--y {
+  background: #ffc83d;
+}
+
+.kbd--x {
+  background: #2f6fe0;
+  color: #fff;
+}
+
+@media (max-width: 600px) {
+  .legend {
+    gap: 10px 18px;
+    font-size: 15px;
+  }
+
+  kbd {
+    min-width: 30px;
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .key,
+  .play {
+    transition: none;
+  }
+}

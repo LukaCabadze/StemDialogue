@@ -25,7 +25,7 @@ public sealed class SitemapService(IAppDbContext db, TimeProvider clock)
                 .Where(p => p.ProjectId == project.Id)
                 .Select(p => new { p.Key, p.UpdatedAtUtc })
                 .ToListAsync(ct);
-            entries.AddRange(pages.Where(p => PageKeys.IsValid(p.Key)).Select(p => new SitemapEntry(PublicPaths.Page(project.Slug, p.Key), p.UpdatedAtUtc)));
+            entries.AddRange(pages.Where(p => PageKeys.IsValid(p.Key) && p.Key != PageKeys.About).Select(p => new SitemapEntry(PublicPaths.Page(project.Slug, p.Key), p.UpdatedAtUtc)));
 
             entries.AddRange((await db.News.AsNoTracking().Live(project.Id, now).Select(n => new { n.Slug, n.UpdatedAtUtc }).ToListAsync(ct))
                 .Select(n => new SitemapEntry(PublicPaths.News(project.Slug, n.Slug), n.UpdatedAtUtc)));

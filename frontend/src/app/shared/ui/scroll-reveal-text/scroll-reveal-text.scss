@@ -12,7 +12,8 @@
     top: var(--sd-header-height);
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
+    padding-top: var(--sd-space-48);
     min-height: calc(100vh - var(--sd-header-height));
     min-height: calc(100svh - var(--sd-header-height));
   }

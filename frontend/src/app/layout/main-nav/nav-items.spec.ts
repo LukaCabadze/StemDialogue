@@ -16,6 +16,12 @@ describe('buildNavigation', () => {
     ]);
   });
 
+  it('links "about" to the home page section', () => {
+    const about = buildNavigation(root, UI_TEXT_KA, null).find((entry) => entry.key === 'about');
+
+    expect(about).toEqual(expect.objectContaining({ path: root, fragment: 'about' }));
+  });
+
   it('uses CMS labels and hides pages the CMS leaves out of navigation', () => {
     const entries = buildNavigation(root, UI_TEXT_KA, [
       { key: 'news', label: 'ახალი ამბები', path: `${root}/news` },

@@ -1,0 +1,19 @@
+@let story = item();
+
+<article class="story">
+  <!-- The picture repeats the title link; keep it out of the tab order and the accessibility tree. -->
+  <a class="frame" [routerLink]="story.path" tabindex="-1" aria-hidden="true" [style.aspect-ratio]="ratio()">
+    <sd-cover-art [variant]="story.variant" [image]="story.image" [showPlay]="!!story.playable" [showMark]="!story.playable" />
+  </a>
+  <p class="label">{{ story.label }}</p>
+  <h2 class="title">
+    <a [routerLink]="story.path">{{ story.title }}</a>
+  </h2>
+  @if (story.meta) {
+    <p class="meta">{{ story.meta }}</p>
+  }
+  @if (story.text) {
+    <p class="text">{{ story.text }}</p>
+  }
+  <a class="more" [routerLink]="story.path" [attr.aria-label]="story.linkLabel + ': ' + story.title">{{ story.linkLabel }}</a>
+</article>

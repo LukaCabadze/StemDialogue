@@ -42,11 +42,6 @@ export class TeamPage {
 
   protected readonly title = computed(() => this.data()?.page?.title ?? this.text().people.teamTitle);
   protected readonly lead = computed(() => this.data()?.page?.lead ?? this.text().people.teamLead);
-  protected readonly crumbs = computed(() => [
-    { label: this.text().nav.home, path: this.project.rootPath() },
-    { label: this.text().nav.people },
-    { label: this.title() },
-  ]);
 
   constructor() {
     effect(() => {

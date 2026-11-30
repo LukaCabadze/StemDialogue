@@ -1,9 +1,5 @@
 @use 'mixins' as *;
 
-.page {
-  padding-bottom: var(--sd-space-88);
-}
-
 .cover {
   height: 420px;
   overflow: hidden;

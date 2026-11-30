@@ -46,11 +46,6 @@ export class DirectoryPage {
   protected readonly lead = computed(() =>
     this.directory() === 'mentors' ? this.text().people.mentorsLead : this.text().people.researchersLead,
   );
-  protected readonly crumbs = computed(() => [
-    { label: this.text().nav.home, path: this.project.rootPath() },
-    { label: this.text().nav.people },
-    { label: this.title() },
-  ]);
 
   protected readonly people = pagedResource({
     query: () => ({
@@ -91,6 +86,8 @@ export class DirectoryPage {
       queryParams: { q: q || null },
       queryParamsHandling: 'merge',
       replaceUrl: true,
+      // Only the filter changed: keep the reader where they are instead of jumping to the top.
+      scroll: 'manual',
     });
   }
 }

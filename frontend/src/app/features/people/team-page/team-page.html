@@ -1,6 +1,6 @@
 @let copy = text().people;
 
-<sd-page-hero [crumbs]="crumbs()" [title]="title()" [lead]="lead()">
+<sd-page-hero [title]="title()">
   @if (sections().length > 1) {
     <nav class="tabs" [attr.aria-label]="title()">
       @for (section of sections(); track section.role; let first = $first) {

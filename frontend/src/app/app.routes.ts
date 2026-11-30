@@ -1,5 +1,5 @@
 import { inject } from '@angular/core';
-import { Router, Routes, UrlSegment } from '@angular/router';
+import { ActivatedRouteSnapshot, Router, Routes, UrlSegment } from '@angular/router';
 
 import { APP_ENVIRONMENT } from './core/config/app-environment.token';
 import { projectSlugGuard } from './core/project/project-slug.guard';
@@ -38,8 +38,13 @@ export const routes: Routes = [
         loadComponent: () => import('./features/home/home-page/home-page').then((m) => m.HomePage),
       },
       {
+        // "About the project" is a section of the home page; old links land there.
         path: 'about',
-        loadComponent: () => import('./features/about/about-page/about-page').then((m) => m.AboutPage),
+        children: [],
+        canActivate: [
+          (route: ActivatedRouteSnapshot) =>
+            inject(Router).createUrlTree(['/projects', route.parent?.paramMap.get('projectSlug')], { fragment: 'about' }),
+        ],
       },
       {
         path: 'news',

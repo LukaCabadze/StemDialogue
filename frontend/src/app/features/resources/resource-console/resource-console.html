@@ -1,0 +1,87 @@
+@let labels = copy();
+@let item = current();
+
+<div class="device">
+  <img class="body" src="images/console.webp" alt="" width="1764" height="767" />
+
+  <div class="screen" #screen [class.is-expanded]="expanded()">
+    <div class="tabs">
+      <button type="button" class="arrow" [attr.aria-label]="labels.previousTab" (click)="previousTab()">◀</button>
+      <ol class="tab-list" role="list" aria-live="polite">
+        @for (tab of visibleTabs(); track tab.option.value) {
+          <li>
+            <button
+              type="button"
+              class="tab"
+              [class.is-active]="tab.active"
+              [attr.aria-current]="tab.active ? 'true' : null"
+              (click)="selectTab(tab.option.value)"
+            >
+              {{ tab.option.label }}
+            </button>
+          </li>
+        }
+      </ol>
+      <button type="button" class="arrow" [attr.aria-label]="labels.nextTab" (click)="nextTab()">▶</button>
+      @if (isFullscreen()) {
+        <button type="button" class="close" [attr.aria-label]="labels.exitFullscreen" (click)="fullscreen()">✕</button>
+      }
+    </div>
+
+    <div class="view">
+      @if (item) {
+        @if (embed(); as player) {
+          @if (playing()) {
+            <iframe
+              class="player"
+              [src]="player"
+              [title]="item.title"
+              allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+              allowfullscreen
+              referrerpolicy="strict-origin-when-cross-origin"
+            ></iframe>
+          } @else {
+            <!-- Tap / click the screen to start the video. -->
+            <button type="button" class="poster" [attr.aria-label]="labels.play + ': ' + item.title" (click)="play()">
+              <sd-cover-art class="still" variant="blue" [image]="picture()" [label]="item.typeLabel" />
+              <span class="play" aria-hidden="true"></span>
+            </button>
+          }
+        } @else {
+          <sd-cover-art class="still" variant="blue" [image]="picture()" [label]="item.typeLabel" />
+        }
+      } @else if (loading()) {
+        <p class="message">{{ labels.loading }}</p>
+      } @else {
+        <p class="message">{{ labels.empty }}</p>
+      }
+    </div>
+
+    <div class="status">
+      @if (item) {
+        <span class="counter sd-digits">{{ index() + 1 }}/{{ items().length }}{{ hasMore() ? '+' : '' }}</span>
+        <span class="title" aria-live="polite">{{ item.typeLabel }} · {{ item.title }}</span>
+      }
+    </div>
+  </div>
+
+  <!-- D-pad: ◀ ▶ category, ▲ ▼ material -->
+  <button type="button" class="key key--pad key--up" [class.is-pressed]="pressed() === 'up'" [attr.aria-label]="labels.previous" (click)="previous('up')"></button>
+  <button type="button" class="key key--pad key--down" [class.is-pressed]="pressed() === 'down'" [attr.aria-label]="labels.next" (click)="next('down')"></button>
+  <button type="button" class="key key--pad key--left" [class.is-pressed]="pressed() === 'left'" [attr.aria-label]="labels.previousTab" (click)="previousTab()"></button>
+  <button type="button" class="key key--pad key--right" [class.is-pressed]="pressed() === 'right'" [attr.aria-label]="labels.nextTab" (click)="nextTab()"></button>
+
+  <!-- Face buttons -->
+  <button type="button" class="key key--face key--y" [class.is-pressed]="pressed() === 'y'" [attr.aria-label]="labels.open" [disabled]="!item" (click)="open()"></button>
+  <button type="button" class="key key--face key--x" [class.is-pressed]="pressed() === 'x'" [attr.aria-label]="labels.fullscreen" (click)="fullscreen()"></button>
+  <button type="button" class="key key--face key--b" [class.is-pressed]="pressed() === 'b'" [attr.aria-label]="labels.previous" (click)="previous('b')"></button>
+  <button type="button" class="key key--face key--a" [class.is-pressed]="pressed() === 'a'" [attr.aria-label]="labels.next" (click)="next('a')"></button>
+</div>
+
+<ul class="legend" role="list">
+  <li><kbd>◀ ▶</kbd> {{ labels.legendTabs }}</li>
+  <li><kbd class="kbd--a">A</kbd> <kbd>▼</kbd> {{ labels.legendNext }}</li>
+  <li><kbd class="kbd--b">B</kbd> <kbd>▲</kbd> {{ labels.legendPrevious }}</li>
+  <li><kbd class="kbd--y">Y</kbd> {{ labels.legendOpen }}</li>
+  <li><kbd class="kbd--x">X</kbd> {{ labels.legendFullscreen }}</li>
+</ul>

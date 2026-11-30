@@ -1,6 +1,5 @@
 @if (data(); as item) {
   <div class="sd-container">
-    <sd-breadcrumbs [items]="crumbs()" />
     <div class="sd-detail-grid page">
       <sd-news-article [article]="item" />
       <sd-news-sidebar [article]="item" [categories]="categoryList()" />
@@ -11,7 +10,6 @@
     <section class="sd-section sd-section--soft" aria-labelledby="related-news-title">
       <div class="sd-container">
         <sd-section-header
-          [overline]="text().news.title"
           [title]="text().news.related"
           [linkLabel]="text().home.newsLink"
           [linkPath]="project.path('news')"

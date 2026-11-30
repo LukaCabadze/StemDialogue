@@ -5,22 +5,17 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: var(--sd-space-24);
-  margin-bottom: 36px;
+  margin-bottom: var(--sd-section-gap);
 
   @include mobile {
     flex-direction: column;
     align-items: flex-start;
     gap: var(--sd-space-12);
-    margin-bottom: var(--sd-space-24);
   }
 }
 
 .text {
   max-width: 720px;
-}
-
-.title {
-  padding-top: var(--sd-space-12);
 }
 
 .lead {
@@ -33,10 +28,6 @@
 }
 
 :host(.tone-dark) {
-  .overline {
-    color: var(--sd-night-overline);
-  }
-
   .title {
     color: var(--sd-on-brand);
   }

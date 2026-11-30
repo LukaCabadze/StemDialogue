@@ -5,11 +5,10 @@
     <sd-error-state [error]="overview.error()" (retry)="overview.reload()" />
   </div>
 } @else {
-  <sd-page-hero [crumbs]="crumbs()" [title]="title()" [lead]="data()?.page?.lead ?? null" />
+  <sd-page-hero [title]="title()" />
 
   <section class="sd-container manifesto" [attr.aria-label]="copy.ambassadors.manifestoOverline">
     <sd-scroll-reveal-text
-      [overline]="copy.ambassadors.manifestoOverline"
       [text]="copy.ambassadors.manifesto"
       [tag]="copy.ambassadors.manifestoTag"
     />
@@ -21,9 +20,8 @@
   <section class="sd-section sd-section--soft" aria-labelledby="activities-title">
     <div class="sd-container">
       <sd-section-header
-        [overline]="copy.ambassadors.title"
         [title]="copy.ambassadors.activitiesTitle"
-        [lead]="copy.ambassadors.activitiesLead"
+       
         headingId="activities-title"
       />
       @if (activities.error() && activities.items().length === 0) {

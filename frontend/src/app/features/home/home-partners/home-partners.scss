@@ -1,4 +1,8 @@
+:host {
+  display: block;
+  scroll-margin-top: calc(var(--sd-header-height) + 16px);
+}
+
 .partners-section {
   overflow: hidden;
-  padding-top: 0;
 }

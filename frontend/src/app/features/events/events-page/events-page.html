@@ -1,7 +1,7 @@
 @let copy = text().events;
 
 <sd-lab-frame>
-  <sd-page-hero [crumbs]="crumbs()" [title]="copy.title" [lead]="copy.lead">
+  <sd-page-hero [title]="copy.title">
     <sd-event-filters
       [facets]="facets.hasValue() ? facets.value() : null"
       [values]="values()"

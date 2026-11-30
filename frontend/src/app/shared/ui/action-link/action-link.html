@@ -5,7 +5,7 @@
     <span class="sd-sr-only">({{ text().common.newTab }})</span>
   </a>
 } @else {
-  <a [class]="classes()" [routerLink]="url()">
+  <a [class]="classes()" [routerLink]="internal().path" [fragment]="internal().fragment">
     {{ label() }}
     <sd-icon name="arrow-right" />
   </a>

@@ -11,7 +11,6 @@ import { SeoService } from '../../../core/seo/seo.service';
 import { isTrustedEmbedUrl } from '../../../core/util/external-url';
 import { FileSizePipe } from '../../../shared/pipes/file-size.pipe';
 import { SdDatePipe } from '../../../shared/pipes/sd-date.pipe';
-import { Breadcrumbs } from '../../../shared/ui/breadcrumbs/breadcrumbs';
 import { ErrorState } from '../../../shared/ui/error-state/error-state';
 import { Icon } from '../../../shared/ui/icon/icon';
 import { LoadingState } from '../../../shared/ui/loading-state/loading-state';
@@ -25,7 +24,6 @@ import { ShareButtons } from '../../../shared/ui/share-buttons/share-buttons';
   selector: 'sd-resource-detail-page',
   imports: [
     RouterLink,
-    Breadcrumbs,
     ErrorState,
     FileSizePipe,
     Icon,
@@ -86,12 +84,6 @@ export class ResourceDetailPage {
     }
     return resource?.type === 'Video' ? copy.watch : copy.open;
   });
-
-  protected readonly crumbs = computed(() => [
-    { label: this.text().nav.home, path: this.project.rootPath() },
-    { label: this.text().resources.title, path: this.project.path('resources') },
-    { label: this.resource()?.title ?? '' },
-  ]);
 
   constructor() {
     effect(() => {

@@ -1,10 +1,4 @@
-<div class="sd-container">
-  <sd-breadcrumbs [items]="crumbs()" />
-  <h1 class="sd-h1">{{ title() }}</h1>
-  @if (lead(); as leadText) {
-    <p class="sd-lead lead">{{ leadText }}</p>
-  }
-  <div class="extra">
-    <ng-content />
-  </div>
+<h1 class="sd-sr-only">{{ title() }}</h1>
+<div class="sd-container extra">
+  <ng-content />
 </div>

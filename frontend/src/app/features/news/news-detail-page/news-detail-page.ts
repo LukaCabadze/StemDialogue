@@ -6,7 +6,6 @@ import { LanguageService } from '../../../core/i18n/language.service';
 import { NewsDetailDto } from '../../../core/models';
 import { ProjectContext } from '../../../core/project/project-context.service';
 import { SeoService } from '../../../core/seo/seo.service';
-import { Breadcrumbs } from '../../../shared/ui/breadcrumbs/breadcrumbs';
 import { ErrorState } from '../../../shared/ui/error-state/error-state';
 import { LoadingState } from '../../../shared/ui/loading-state/loading-state';
 import { NewsCard } from '../../../shared/ui/news-card/news-card';
@@ -17,7 +16,7 @@ import { NewsSidebar } from '../news-sidebar/news-sidebar';
 /** Single news article with its sidebar and related articles. */
 @Component({
   selector: 'sd-news-detail-page',
-  imports: [Breadcrumbs, ErrorState, LoadingState, NewsArticle, NewsCard, NewsSidebar, SectionHeader],
+  imports: [ErrorState, LoadingState, NewsArticle, NewsCard, NewsSidebar, SectionHeader],
   templateUrl: './news-detail-page.html',
   styleUrl: './news-detail-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -44,12 +43,6 @@ export class NewsDetailPage {
 
   protected readonly data = computed<NewsDetailDto | null>(() => (this.article.hasValue() ? this.article.value() : null));
   protected readonly categoryList = computed(() => (this.categories.hasValue() ? this.categories.value() : []));
-
-  protected readonly crumbs = computed(() => [
-    { label: this.text().nav.home, path: this.project.rootPath() },
-    { label: this.text().news.title, path: this.project.path('news') },
-    { label: this.data()?.title ?? '' },
-  ]);
 
   constructor() {
     effect(() => {

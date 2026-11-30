@@ -65,11 +65,6 @@ export class ContactPage {
     return lines;
   });
 
-  protected readonly crumbs = computed(() => [
-    { label: this.text().nav.home, path: this.project.rootPath() },
-    { label: this.data()?.page.title ?? this.text().contact.title },
-  ]);
-
   constructor() {
     effect(() => {
       const contact = this.data();

@@ -3,12 +3,7 @@
 .hero {
   position: relative;
   overflow: hidden;
-  padding-top: 72px;
   background: radial-gradient(circle at 82% 30%, rgb(236 54 126 / 9%) 0%, rgb(236 54 126 / 0%) 42%);
-
-  @include mobile {
-    padding-top: 40px;
-  }
 }
 
 .grid {
@@ -17,37 +12,12 @@
   grid-template-columns: minmax(0, 600fr) minmax(0, 543fr);
   gap: 56px;
   align-items: center;
-  padding-bottom: 72px;
+  padding-bottom: var(--sd-section-gap);
 
   @include tablet-down {
     grid-template-columns: 1fr;
     gap: 40px;
   }
-}
-
-.pill {
-  display: inline-flex;
-  gap: var(--sd-space-8);
-  align-items: center;
-  height: 32px;
-  padding-inline: 14px;
-  border: 1px solid var(--sd-border);
-  border-radius: var(--sd-radius-pill);
-  background: var(--sd-page);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--sd-ink);
-}
-
-.pill-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--sd-pink);
-}
-
-.title {
-  margin-top: var(--sd-space-24);
 }
 
 .subtitle {

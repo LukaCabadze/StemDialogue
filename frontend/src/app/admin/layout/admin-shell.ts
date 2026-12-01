@@ -7,6 +7,7 @@ import { AdminLookups } from '../core/admin-lookups.service';
 import { AdmUrlPipe, AdminProject } from '../core/admin-project.service';
 import { ProjectListItem } from '../core/admin.models';
 import { Toasts } from '../core/toasts.service';
+import { TableLabels } from '../ui/table-labels';
 
 interface NavLink {
   readonly path: string;
@@ -23,11 +24,12 @@ interface NavGroup {
 /** CMS frame: sidebar navigation, project switcher, account menu and notifications. */
 @Component({
   selector: 'adm-shell',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, AdmUrlPipe],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, AdmUrlPipe, TableLabels],
   templateUrl: './admin-shell.html',
   styleUrls: ['./admin-base.scss', './admin-forms.scss', './admin-layout.scss', './admin-widgets.scss'],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '(document:keydown.escape)': 'menuOpen.set(false)' },
 })
 export class AdminShell {
   protected readonly auth = inject(AdminAuth);

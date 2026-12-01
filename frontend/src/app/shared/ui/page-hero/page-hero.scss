@@ -2,11 +2,16 @@
   display: block;
 }
 
-// Only draw the band when something (filters, tabs, search) is projected into it.
+// With nothing projected the hero is just the screen-reader H1: take it out of the page stack so it
+// adds no empty gap above the first real block.
+:host:not(:has(.extra:not(:empty))) {
+  display: contents;
+}
+
+// A projected toolbar (filters, tabs, search) belongs to the results below it, so it sits one
+// block gap above them instead of a full section gap. No extra padding or divider.
 :host:has(.extra:not(:empty)) {
-  padding-top: var(--sd-space-24);
-  padding-bottom: var(--sd-section-gap);
-  border-bottom: 1px solid var(--sd-border);
+  margin-bottom: calc(var(--sd-block-gap) - var(--sd-section-gap));
 }
 
 .extra:empty {

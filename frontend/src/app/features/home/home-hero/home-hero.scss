@@ -229,3 +229,51 @@
     display: none !important;
   }
 }
+
+// ── Phones: the next meeting and its badge read as one block; STEM letters as a 2 × 2 grid ────────
+@include mobile {
+  .next-card {
+    padding: 12px 14px;
+  }
+
+  .registration-badge {
+    margin-top: -24px; // tuck under the meeting card (grid gap is 40px)
+    padding: 8px 14px;
+    box-shadow: none;
+  }
+
+  .letters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding-block: var(--sd-space-20, 20px);
+
+    li:not(.sparkle) {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      min-width: 0;
+      padding: 10px;
+      border: 1px solid var(--sd-border);
+      border-radius: var(--sd-radius-md);
+      background: var(--sd-page);
+    }
+  }
+
+  .letter {
+    flex: 0 0 auto;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--sd-blue-tint);
+    font-size: 16px;
+    line-height: 28px;
+    text-align: center;
+  }
+
+  .letter-label {
+    min-width: 0;
+    font-size: 12.5px;
+    line-height: 1.3;
+  }
+}

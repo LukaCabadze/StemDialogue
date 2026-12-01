@@ -30,7 +30,7 @@ const emptyDraft = (): TermDraft => ({ id: null, ka: '', en: '', slug: '', displ
     </p>
     <adm-problem [problem]="problem()" />
 
-    <div class="adm-grid adm-grid--2">
+    <div class="adm-grid adm-grid--2 adm-grid--wide-only">
       @for (kind of kinds; track kind.key) {
         <section class="adm-card">
           <h2 class="adm-card__title">{{ kind.title }}</h2>
@@ -50,6 +50,7 @@ const emptyDraft = (): TermDraft => ({ id: null, ka: '', en: '', slug: '', displ
               }
             </div>
           </div>
+          <div class="adm-card__table">
           <table class="adm-table">
             <thead><tr><th>სახელი</th><th>slug</th><th>გამოყ.</th><th></th></tr></thead>
             <tbody>
@@ -68,6 +69,7 @@ const emptyDraft = (): TermDraft => ({ id: null, ka: '', en: '', slug: '', displ
               }
             </tbody>
           </table>
+          </div>
         </section>
       }
     </div>

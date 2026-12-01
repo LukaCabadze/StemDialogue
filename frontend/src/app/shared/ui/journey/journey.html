@@ -1,0 +1,71 @@
+<div #track class="track" [style.height.px]="height()">
+  <svg class="lines" [attr.viewBox]="viewBox()" aria-hidden="true" focusable="false">
+    <path class="line line--ahead" [attr.d]="path()" [attr.stroke-width]="stroke()" />
+    <path
+      #line
+      class="line line--drawn"
+      [attr.d]="path()"
+      [attr.stroke-width]="stroke()"
+      pathLength="1"
+      [style.stroke-dashoffset]="1 - drawn()"
+    />
+  </svg>
+
+  <ol class="stops" role="list">
+    @for (item of placed(); track item.stop.id) {
+      @let stop = item.stop;
+      <li
+        class="stop"
+        [class.is-reached]="reached(item)"
+        [class.side-left]="item.side === 'left'"
+        [class.side-right]="item.side === 'right'"
+        [style.left.px]="item.x"
+        [style.top.px]="item.y"
+      >
+        <span class="node">
+          @if (stop.logo) {
+            <img [src]="stop.logo" [alt]="stop.logoAlt ?? stop.name" loading="lazy" />
+          } @else if (stop.icon) {
+            <sd-icon class="node-icon" [name]="stop.icon" [size]="56" [strokeWidth]="1.8" />
+          } @else {
+            <span class="node-text">{{ stop.nodeText ?? stop.name }}</span>
+          }
+        </span>
+
+        <div class="label">
+          <p class="name">{{ stop.name }}</p>
+          @if (stop.href) {
+            <a
+              class="pill"
+              [href]="stop.href"
+              [attr.target]="stop.external ? '_blank' : null"
+              [attr.rel]="stop.external ? 'noopener' : null"
+            >
+              <ng-container [ngTemplateOutlet]="pillBody" [ngTemplateOutletContext]="{ $implicit: stop }" />
+              @if (stop.external) {
+                <span class="sd-sr-only">({{ text().common.newTab }})</span>
+              }
+            </a>
+          } @else {
+            <p class="pill">
+              <ng-container [ngTemplateOutlet]="pillBody" [ngTemplateOutletContext]="{ $implicit: stop }" />
+            </p>
+          }
+        </div>
+      </li>
+    }
+  </ol>
+</div>
+
+<ng-template #pillBody let-stop>
+  <span class="pill-role">{{ stop.role }}</span>
+  @if (stop.caption) {
+    <span class="pill-name pill-name--main">{{ stop.caption }}</span>
+  }
+  @if (stop.note) {
+    <span class="pill-name pill-name--wide">{{ stop.note }}</span>
+  }
+  @if (stop.detail) {
+    <span class="pill-domain">{{ stop.detail }}{{ stop.external ? ' ↗' : '' }}</span>
+  }
+</ng-template>

@@ -292,6 +292,14 @@ export const UI_TEXT_KA = {
     address: 'მისამართი',
     social: 'სოციალური ქსელები',
     writeUs: 'მოგვწერე',
+    /** Big words beside each stop on the contact line. */
+    actions: {
+      person: 'გაიცანი',
+      email: 'მოგვწერე',
+      phone: 'დაგვირეკე',
+      address: 'გვესტუმრე',
+      social: 'გამოგვყევი',
+    },
   },
   footer: {
     description: 'სამეცნიერო-საგანმანათლებლო პროექტი, რომელიც სკოლის მოსწავლეებს მკვლევრებთან და უნივერსიტეტებთან აკავშირებს.',

@@ -10,6 +10,8 @@
   border-radius: var(--sd-radius-xl);
   background: var(--sd-blue);
   overflow: hidden;
+  // Cards use z-index 100–200 to stack; keep that inside the panel so they never cover the sticky header.
+  isolation: isolate;
 
   @include tablet-down {
     padding: 48px 40px 32px;

@@ -85,16 +85,19 @@ export interface JourneyLayout {
 /**
  * Lays the curve out for `count` partners on a track `width` px wide. More partners than the
  * curve has nodes are handled by stacking mirrored copies of the curve below each other.
+ * `shift` moves the whole curve left by that share of the width (desktop only); the start of the
+ * line is then extended along its own direction so it still enters from the edge of the track.
  */
-export function journeyLayout(count: number, width: number, narrow: boolean): JourneyLayout {
+export function journeyLayout(count: number, width: number, narrow: boolean, shift = 0): JourneyLayout {
   const template = narrow ? MOBILE : DESKTOP;
   const scale = width / template.width;
   const copies = Math.max(1, Math.ceil(count / template.nodes.length));
+  const offset = narrow ? 0 : shift * width;
 
   const place = (point: Point, copy: number): Point => {
     const mirrored = copy % 2 === 1;
     return {
-      x: round((mirrored ? template.width - point.x : point.x) * scale),
+      x: round((mirrored ? template.width - point.x : point.x) * scale - offset),
       y: round((point.y + copy * template.period) * scale),
     };
   };
@@ -111,7 +114,12 @@ export function journeyLayout(count: number, width: number, narrow: boolean): Jo
     const points = pairs.map((pair) => place(pair, copy));
     // Copy 0 starts with a move; later copies continue the line from where the previous one ended.
     const [start, ...curves] = points;
-    d += copy === 0 ? `M ${start!.x} ${start!.y}` : ` L ${start!.x} ${start!.y}`;
+    if (copy === 0) {
+      const lead = offset > 0 ? leadIn(start!, curves[0]!, width + 40) : null;
+      d += lead ? `M ${lead.x} ${lead.y} L ${start!.x} ${start!.y}` : `M ${start!.x} ${start!.y}`;
+    } else {
+      d += ` L ${start!.x} ${start!.y}`;
+    }
     for (let index = 0; index + 2 < curves.length; index += 3) {
       const [c1, c2, end] = [curves[index]!, curves[index + 1]!, curves[index + 2]!];
       d += ` C ${c1.x} ${c1.y}, ${c2.x} ${c2.y}, ${end.x} ${end.y}`;
@@ -125,6 +133,17 @@ export function journeyLayout(count: number, width: number, narrow: boolean): Jo
     height: round(last.y + template.tail * scale),
     stroke: round((narrow ? 20 : 16) * scale * (narrow ? 1 : 1.1)),
   };
+}
+
+/** Point on the line through `start`, extended backwards (away from `control`) out to `edgeX`. */
+function leadIn(start: Point, control: Point, edgeX: number): Point | null {
+  const dx = start.x - control.x;
+  const dy = start.y - control.y;
+  if (dx <= 0) {
+    return null;
+  }
+  const t = (edgeX - start.x) / dx;
+  return { x: round(start.x + dx * t), y: round(start.y + dy * t) };
 }
 
 /** All coordinate pairs of an absolute M/C path, in order. */

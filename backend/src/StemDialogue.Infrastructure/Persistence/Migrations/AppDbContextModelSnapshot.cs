@@ -248,7 +248,6 @@ namespace StemDialogue.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("StemDialogue.Domain.Ambassadors.SchoolActivity", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateOnly?>("ActivityDate")
@@ -370,7 +369,6 @@ namespace StemDialogue.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("StemDialogue.Domain.Common.SlugRedirect", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<int>("ContentType")
@@ -401,7 +399,6 @@ namespace StemDialogue.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("StemDialogue.Domain.Events.Event", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime?>("CompletedAtUtc")
@@ -537,7 +534,6 @@ namespace StemDialogue.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("StemDialogue.Domain.Media.MediaAsset", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("ConcurrencyStamp")
@@ -605,7 +601,6 @@ namespace StemDialogue.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("StemDialogue.Domain.News.NewsArticle", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<int>("Category")
@@ -695,7 +690,6 @@ namespace StemDialogue.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("StemDialogue.Domain.Organizations.Organization", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("ConcurrencyStamp")
@@ -738,7 +732,6 @@ namespace StemDialogue.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("StemDialogue.Domain.Pages.SitePage", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("ConcurrencyStamp")
@@ -802,7 +795,6 @@ namespace StemDialogue.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("StemDialogue.Domain.People.Person", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("ConcurrencyStamp")
@@ -859,7 +851,6 @@ namespace StemDialogue.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("StemDialogue.Domain.People.PersonLink", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("PersonId")
@@ -886,7 +877,6 @@ namespace StemDialogue.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("StemDialogue.Domain.People.PersonRoleAssignment", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<int>("DisplayOrder")
@@ -920,7 +910,6 @@ namespace StemDialogue.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("StemDialogue.Domain.Projects.Project", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Code")
@@ -992,7 +981,6 @@ namespace StemDialogue.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("StemDialogue.Domain.Projects.ProjectMilestone", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("ConcurrencyStamp")
@@ -1062,7 +1050,6 @@ namespace StemDialogue.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("StemDialogue.Domain.Projects.SocialLink", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<int>("DisplayOrder")
@@ -1089,7 +1076,6 @@ namespace StemDialogue.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("StemDialogue.Domain.Resources.Resource", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid?>("AuthorId")
@@ -1167,7 +1153,6 @@ namespace StemDialogue.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("StemDialogue.Domain.Taxonomy.Discipline", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<int>("DisplayOrder")
@@ -1189,7 +1174,6 @@ namespace StemDialogue.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("StemDialogue.Domain.Taxonomy.Tag", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Slug")

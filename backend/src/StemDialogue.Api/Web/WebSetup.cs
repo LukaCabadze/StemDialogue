@@ -18,6 +18,10 @@ namespace StemDialogue.Api.Web;
 internal static class RateLimits
 {
     public const string Auth = "auth";
+
+    /// <summary>Session refresh: needs a valid HttpOnly refresh cookie and runs on every page load,
+    /// so it gets a looser limit than password sign-in.</summary>
+    public const string Refresh = "auth-refresh";
 }
 
 internal static class WebSetup
@@ -85,6 +89,7 @@ internal static class WebSetup
             .AddPolicy(AppPolicies.Administrator, p => p.RequireRole(AppRoles.Admin));
 
         var authPerMinute = configuration.GetValue("RateLimiting:AuthPerMinute", 10);
+        var refreshPerMinute = configuration.GetValue("RateLimiting:RefreshPerMinute", 120);
         var requestsPerMinute = configuration.GetValue("RateLimiting:RequestsPerMinute", 600);
         services.AddRateLimiter(o =>
         {
@@ -92,6 +97,9 @@ internal static class WebSetup
             o.AddPolicy(RateLimits.Auth, http => RateLimitPartition.GetFixedWindowLimiter(
                 http.Connection.RemoteIpAddress?.ToString() ?? "unknown",
                 _ => new FixedWindowRateLimiterOptions { PermitLimit = authPerMinute, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
+            o.AddPolicy(RateLimits.Refresh, http => RateLimitPartition.GetFixedWindowLimiter(
+                http.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+                _ => new FixedWindowRateLimiterOptions { PermitLimit = refreshPerMinute, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
             o.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(http => RateLimitPartition.GetFixedWindowLimiter(
                 http.Connection.RemoteIpAddress?.ToString() ?? "unknown",
                 _ => new FixedWindowRateLimiterOptions { PermitLimit = requestsPerMinute, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));

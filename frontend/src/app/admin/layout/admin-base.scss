@@ -44,20 +44,31 @@
   gap: 6px;
   align-items: center;
   justify-content: center;
-  min-height: 36px;
-  padding: 0 14px;
+  min-height: 38px;
+  padding: 0 16px;
   border: 1px solid var(--sd-border-strong);
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--adm-surface);
+  box-shadow: 0 1px 2px rgb(16 24 40 / 0.05);
   color: var(--adm-text);
   font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
 
   &:hover:not(:disabled) {
     border-color: var(--adm-accent);
     color: var(--adm-accent);
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 3px rgb(8 69 181 / 0.2);
+    outline: none;
   }
 
   &:disabled {
@@ -94,8 +105,9 @@
 }
 
 .adm-btn--sm {
-  min-height: 30px;
-  padding: 0 10px;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
   font-size: 13px;
 }
 
@@ -133,11 +145,13 @@
 // ---- Cards, alerts, badges ------------------------------------------------------------------------
 
 .adm-card {
+  --adm-card-pad: 22px;
   margin-bottom: 16px;
-  padding: 20px;
+  padding: var(--adm-card-pad);
   border: 1px solid var(--adm-line);
-  border-radius: var(--adm-radius);
+  border-radius: 14px;
   background: var(--adm-surface);
+  box-shadow: 0 1px 3px rgb(16 24 40 / 0.05);
 
   > .adm-field:last-child,
   > .adm-check:last-child {
@@ -205,53 +219,221 @@
 
 // ---- Forms ---------------------------------------------------------------------------------------
 
-.adm-app,
-.adm-login,
-.adm-dialog {
-  input[type='text'],
-  input[type='email'],
-  input[type='password'],
-  input[type='url'],
-  input[type='search'],
-  input[type='number'],
-  input[type='date'],
-  input[type='datetime-local'],
-  select,
-  textarea {
+// Every text-like control shares one look: soft border, rounded corners, hover tint and a focus ring.
+// Native widgets (select arrow, checkbox, number spinners, file button, date icon) are restyled so
+// nothing renders with browser defaults.
+
+:is(.adm-app, .adm-login, .adm-dialog) {
+  --adm-field-border: #d3dbe8;
+  --adm-field-border-hover: #a9b7cf;
+  --adm-field-placeholder: #9aa5b8;
+  --adm-field-disabled: #f2f4f8;
+  --adm-focus-ring: 0 0 0 3px rgb(8 69 181 / 0.14);
+  --adm-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2364718a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+
+  :where(input[type='text'], input[type='email'], input[type='password'], input[type='url'], input[type='search'], input[type='number'], input[type='date'], input[type='datetime-local'], select, textarea) {
+    display: block;
     width: 100%;
-    min-height: 36px;
-    padding: 7px 10px;
-    border: 1px solid var(--sd-border-strong);
-    border-radius: 8px;
-    background: #fff;
+    min-height: 40px;
+    margin: 0;
+    padding: 9px 12px;
+    border: 1px solid var(--adm-field-border);
+    border-radius: 10px;
+    background-color: #fff;
+    box-shadow: 0 1px 2px rgb(16 24 40 / 0.04);
+    color: var(--adm-text);
+    font: inherit;
     font-size: 14px;
     line-height: 1.4;
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.15s ease,
+      background-color 0.15s ease;
+
+    &::placeholder {
+      color: var(--adm-field-placeholder);
+      opacity: 1;
+    }
+
+    &:hover:not(:disabled, :focus) {
+      border-color: var(--adm-field-border-hover);
+    }
 
     &:focus {
       border-color: var(--adm-accent);
-      outline: 2px solid rgb(8 69 181 / 0.15);
-      outline-offset: 0;
+      box-shadow: var(--adm-focus-ring);
+      outline: none;
+    }
+
+    &:disabled,
+    &[readonly] {
+      background-color: var(--adm-field-disabled);
+      color: var(--adm-muted);
+      box-shadow: none;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+
+    // Angular marks required/invalid controls once the editor has left them.
+    &.ng-invalid.ng-touched:not(:focus) {
+      border-color: var(--adm-danger);
+    }
+  }
+
+  select {
+    padding-right: 36px;
+    background-image: var(--adm-chevron);
+    background-position: right 12px center;
+    background-repeat: no-repeat;
+    background-size: 14px;
+    cursor: pointer;
+    appearance: none;
+    text-overflow: ellipsis;
+  }
+
+  textarea {
+    min-height: 84px;
+    line-height: 1.55;
+    resize: vertical;
+  }
+
+  input[type='search'] {
+    padding-left: 36px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%239aa5b8' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='4.5'/%3E%3Cpath d='m10.5 10.5 3 3'/%3E%3C/svg%3E");
+    background-position: 12px center;
+    background-repeat: no-repeat;
+    background-size: 16px;
+
+    &::-webkit-search-cancel-button {
+      cursor: pointer;
+    }
+  }
+
+  input[type='number'] {
+    appearance: textfield;
+
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      margin: 0;
+      appearance: none;
+    }
+  }
+
+  input[type='date'],
+  input[type='datetime-local'] {
+    &::-webkit-calendar-picker-indicator {
+      padding: 2px;
+      border-radius: 4px;
+      opacity: 0.55;
+      cursor: pointer;
+    }
+
+    &::-webkit-calendar-picker-indicator:hover {
+      background-color: var(--sd-blue-tint);
+      opacity: 1;
+    }
+  }
+
+  input[type='file'] {
+    display: block;
+    width: 100%;
+    padding: 6px;
+    border: 1px dashed var(--adm-field-border-hover);
+    border-radius: 10px;
+    background: var(--sd-soft);
+    color: var(--adm-muted);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--adm-accent);
+    }
+
+    &:focus-visible {
+      border-color: var(--adm-accent);
+      box-shadow: var(--adm-focus-ring);
+      outline: none;
+    }
+
+    &::file-selector-button {
+      margin-right: 12px;
+      padding: 7px 14px;
+      border: 1px solid var(--adm-accent);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--adm-accent);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    &:hover::file-selector-button {
+      background: var(--sd-blue-tint);
+    }
+  }
+
+  input[type='checkbox'] {
+    display: inline-grid;
+    flex: 0 0 auto;
+    place-content: center;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    border: 1.5px solid var(--adm-field-border-hover);
+    border-radius: 5px;
+    background: #fff;
+    cursor: pointer;
+    appearance: none;
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease;
+
+    &::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 6.2 2.3 2.3 4.7-5'/%3E%3C/svg%3E") center / contain no-repeat;
+      transform: scale(0);
+      transition: transform 0.12s ease;
+    }
+
+    &:hover:not(:disabled) {
+      border-color: var(--adm-accent);
+    }
+
+    &:checked {
+      border-color: var(--adm-accent);
+      background: var(--adm-accent);
+
+      &::after {
+        transform: scale(1);
+      }
+    }
+
+    &:focus-visible {
+      box-shadow: var(--adm-focus-ring);
+      outline: none;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
     }
   }
 
   .adm-toolbar select {
     width: auto;
-    min-width: 160px;
-  }
-
-  textarea {
-    resize: vertical;
-  }
-
-  input[type='checkbox'] {
-    width: 16px;
-    height: 16px;
-    accent-color: var(--adm-accent);
+    min-width: 170px;
   }
 }
 
 .adm-field {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 6px;
   margin-bottom: 16px;
 }
@@ -262,18 +444,21 @@
 
 .adm-field__label {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   align-items: center;
+  color: var(--sd-ink);
   font-size: 13px;
   font-weight: 600;
 }
 
 .adm-check {
   display: flex;
-  gap: 8px;
+  gap: 10px;
   align-items: center;
   margin-bottom: 14px;
+  font-size: 14px;
   cursor: pointer;
+  user-select: none;
 }
 
 // ---- Login ---------------------------------------------------------------------------------------
@@ -290,7 +475,7 @@
   display: grid;
   gap: 4px;
   width: min(400px, 100%);
-  padding: 32px;
+  padding: clamp(22px, 6vw, 32px);
   border-radius: 16px;
   background: #fff;
 
@@ -314,3 +499,32 @@
   text-align: center;
 }
 
+
+// ---- Phones ----------------------------------------------------------------------------------------
+
+@media (max-width: 600px) {
+  .adm-card {
+    --adm-card-pad: 16px;
+    border-radius: 12px;
+  }
+
+  // 16px stops iOS Safari from zooming into a field on focus.
+  :is(.adm-app, .adm-login, .adm-dialog) {
+    :where(input[type='text'], input[type='email'], input[type='password'], input[type='url'], input[type='search'], input[type='number'], input[type='date'], input[type='datetime-local'], select, textarea) {
+      font-size: 16px;
+    }
+  }
+
+  .adm-btn {
+    min-height: 40px;
+  }
+
+  .adm-btn--sm {
+    min-height: 34px;
+  }
+
+  .adm-icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+}

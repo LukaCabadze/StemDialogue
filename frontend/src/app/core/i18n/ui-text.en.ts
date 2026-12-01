@@ -289,6 +289,14 @@ export const UI_TEXT_EN: UiText = {
     address: 'Address',
     social: 'Social media',
     writeUs: 'Write to us',
+    /** Big words beside each stop on the contact line. */
+    actions: {
+      person: 'Meet',
+      email: 'Write',
+      phone: 'Call',
+      address: 'Visit',
+      social: 'Follow',
+    },
   },
   footer: {
     description: 'A science-education project connecting school students with researchers and universities.',

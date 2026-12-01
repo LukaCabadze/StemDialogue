@@ -429,6 +429,215 @@ kbd {
   }
 }
 
+// What each key does: written on the key itself on phones, hidden over the console picture.
+.key-label {
+  display: none;
+}
+
+// ---------- Phones ----------
+// The console picture is too small to use on a phone (keys ~15px, the screen ~220px wide). Below 640px the
+// console is drawn with real elements instead: a full-width 16:9 screen and large, labelled keys under it.
+@media (max-width: 640px) {
+  .device {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    padding: 12px 12px 16px;
+    border-radius: 28px;
+    background: linear-gradient(160deg, #2a5fd6 0%, #1240a8 55%, #0b2f86 100%);
+    box-shadow:
+      inset 0 2px 0 rgb(255 255 255 / 22%),
+      inset 0 -4px 0 rgb(0 0 0 / 18%),
+      0 18px 36px -14px rgb(8 69 181 / 55%);
+    filter: none;
+  }
+
+  .body {
+    display: none;
+  }
+
+  .screen:not(.is-expanded, :fullscreen) {
+    position: relative;
+    top: auto;
+    left: auto;
+    grid-column: 1 / -1;
+    grid-template-rows: auto auto auto;
+    width: 100%;
+    height: auto;
+    margin-bottom: 4px;
+    border: 3px solid #071a4d;
+    border-radius: 16px;
+    font-size: 13px;
+
+    .view {
+      aspect-ratio: 16 / 9;
+    }
+  }
+
+  .tabs {
+    gap: 6px;
+    padding: 8px 8px 6px;
+  }
+
+  .tab-list {
+    gap: 4px;
+  }
+
+  // The chosen category is always readable; its neighbours shrink to hints.
+  .tab {
+    padding: 0.25em 0.7em;
+    font-size: 12px;
+
+    &.is-active {
+      flex-shrink: 0;
+      max-width: none;
+    }
+  }
+
+  .tab-list li:has(.is-active) {
+    flex-shrink: 0;
+  }
+
+  .status {
+    gap: 8px;
+    padding: 6px 10px 8px;
+  }
+
+  // Keys: one row ◀ ▲ ▼ ▶, one row B A Y X.
+  .key {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    height: 66px;
+    padding: 4px 3px;
+    aspect-ratio: auto;
+    border-radius: 14px;
+    font-family: var(--sd-font-digits);
+    font-size: 18px;
+    font-weight: 800;
+    transform: none;
+    box-shadow:
+      inset 0 -3px 0 rgb(0 0 0 / 28%),
+      0 3px 6px rgb(3 12 45 / 35%);
+
+    &:hover {
+      box-shadow:
+        inset 0 -3px 0 rgb(0 0 0 / 28%),
+        0 0 0 2px rgb(255 255 255 / 55%);
+    }
+
+    &:active,
+    &.is-pressed {
+      box-shadow: inset 0 3px 6px rgb(0 0 0 / 40%);
+      transform: translateY(1px);
+    }
+
+    &:disabled {
+      opacity: 0.45;
+    }
+  }
+
+  .key--pad {
+    background: #0a2461;
+    color: #ffc83d;
+  }
+
+  .key--left {
+    order: 1;
+    &::before { content: '◀'; }
+  }
+
+  .key--up {
+    order: 2;
+    &::before { content: '▲'; }
+  }
+
+  .key--down {
+    order: 3;
+    &::before { content: '▼'; }
+  }
+
+  .key--right {
+    order: 4;
+    &::before { content: '▶'; }
+  }
+
+  .key--face {
+    border-radius: 50px;
+    color: #fff;
+  }
+
+  .key--b {
+    order: 5;
+    background: #e8413a;
+    &::before { content: 'B'; }
+  }
+
+  .key--a {
+    order: 6;
+    background: #1f9d45;
+    &::before { content: 'A'; }
+  }
+
+  .key--y {
+    order: 7;
+    background: #ffc83d;
+    color: #10183a;
+    &::before { content: 'Y'; }
+  }
+
+  .key--x {
+    order: 8;
+    background: #2f6fe0;
+    &::before { content: 'X'; }
+  }
+
+  .key-label {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    font-family: var(--sd-font-body, inherit);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+    // Long labels (e.g. „სრულ ეკრანზე") take two lines rather than being cut off.
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .key--pad .key-label {
+    color: #c9d6f5;
+  }
+
+  // Very narrow phones: a little less spacing so every label fits whole (words are never split).
+  @media (max-width: 360px) {
+    .device {
+      gap: 6px;
+      padding: 10px 10px 14px;
+    }
+
+    .key {
+      padding-inline: 1px;
+    }
+
+    .key-label {
+      font-size: 9px;
+      letter-spacing: -0.2px;
+    }
+  }
+
+  // The keys explain themselves here, so the separate legend is not needed.
+  .legend {
+    display: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .key,
   .play {

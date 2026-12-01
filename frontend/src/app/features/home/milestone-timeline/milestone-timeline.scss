@@ -211,3 +211,84 @@ $ease: cubic-bezier(0.22, 1, 0.36, 1);
     transform: none;
   }
 }
+
+// ── Tablets and phones: the stages sit side by side in a swipeable row ─────────────────────────────
+// Each stage carries its own piece of the rail, so the line spans the whole scrollable row.
+@include tablet-down {
+  .timeline {
+    flex-direction: row;
+    gap: 14px;
+    margin-inline: calc(-1 * var(--sd-gutter));
+    padding: 0 var(--sd-gutter) 12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--sd-gutter);
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+
+  .item {
+    display: flex;
+    flex: 0 0 min(78%, 300px);
+    flex-direction: column;
+    padding-top: 40px;
+    scroll-snap-align: start;
+
+    // Rail piece from this stage's circle to the next one.
+    &::before {
+      content: '';
+      position: absolute;
+      top: 14px;
+      left: 15px;
+      right: -14px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--sd-border);
+    }
+
+    &:last-child::before {
+      right: 50%;
+      background: linear-gradient(90deg, var(--sd-border), transparent);
+    }
+
+    // The coloured line runs up to the active stage and moves with it.
+    &.is-passed::before {
+      background: var(--sd-blue);
+    }
+
+    &.is-passed:has(+ .is-active)::before {
+      background: linear-gradient(90deg, var(--sd-blue), var(--sd-pink));
+    }
+  }
+
+  .marker {
+    left: 0;
+  }
+
+  .content {
+    flex: 1;
+    padding: 18px;
+
+    // Pointer from the card up to its circle.
+    &::before {
+      top: -7px;
+      left: 9px;
+      border: 0;
+      border-top: 1px solid var(--sd-border);
+      border-left: 1px solid var(--sd-border);
+    }
+
+    .item:hover & {
+      transform: translateY(-3px);
+    }
+  }
+}

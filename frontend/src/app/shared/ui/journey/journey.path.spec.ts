@@ -1,6 +1,6 @@
-import { journeyLayout } from './partner-journey.path';
+import { journeyLayout } from './journey.path';
 
-describe('partner journey path', () => {
+describe('journey path', () => {
   it('scales the two26-style curve uniformly to the track width', () => {
     const layout = journeyLayout(3, 1616, false);
     expect(layout.d.startsWith('M 1601 15 C')).toBe(true);

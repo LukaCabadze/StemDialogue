@@ -54,6 +54,7 @@ const actions: Readonly<Record<string, string>> = { Created: 'შეიქმნ
 
       <section class="adm-card">
         <h2 class="adm-card__title">ბოლო ცვლილებები</h2>
+        <div class="adm-card__table">
         <table class="adm-table">
           <thead>
             <tr><th>დრო</th><th>ვინ</th><th>რა</th><th>მოქმედება</th></tr>
@@ -71,6 +72,7 @@ const actions: Readonly<Record<string, string>> = { Created: 'შეიქმნ
             }
           </tbody>
         </table>
+        </div>
       </section>
 
       <section class="adm-card adm-help">

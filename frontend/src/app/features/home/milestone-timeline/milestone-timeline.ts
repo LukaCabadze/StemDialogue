@@ -54,6 +54,8 @@ export class MilestoneTimeline {
   protected readonly progress = signal(0);
 
   private lockedUntil = 0;
+  /** The swipeable row is brought to the active stage once, on first render; after that the visitor drives it. */
+  private positioned = false;
 
   constructor() {
     // Scroll spy: the active stage follows the page while the user scrolls.
@@ -65,6 +67,9 @@ export class MilestoneTimeline {
         return;
       }
       untracked(() => {
+        if (this.isHorizontal()) {
+          return; // Side-by-side stages (tablets, phones) are chosen by tapping, not by page scroll.
+        }
         const now = performance.now();
         if (now < this.lockedUntil) {
           // Still the click's smooth scroll: keep the clicked stage while it is moving.
@@ -100,6 +105,14 @@ export class MilestoneTimeline {
       const stage = this.stages()[index];
       if (stage) {
         this.progress.set(stage.nativeElement.offsetTop + MARKER_CENTER);
+        // In the swipeable row, start with the active stage in view (without moving the page).
+        untracked(() => {
+          const row = stage.nativeElement.parentElement;
+          if (row && this.isHorizontal() && !this.positioned) {
+            this.positioned = true;
+            row.scrollLeft = stage.nativeElement.offsetLeft - parseFloat(getComputedStyle(row).paddingLeft);
+          }
+        });
       }
     });
   }
@@ -108,6 +121,45 @@ export class MilestoneTimeline {
     const stage = this.stages()[index]?.nativeElement;
     this.active.set(index);
     this.lockedUntil = performance.now() + CLICK_LOCK_MS;
-    stage?.scrollIntoView({ behavior: this.scroll.reducedMotion() ? 'auto' : 'smooth', block: 'center' });
+    const behavior = this.scroll.reducedMotion() ? 'auto' : 'smooth';
+    if (this.isHorizontal()) {
+      const row = stage?.parentElement;
+      row?.scrollTo({ left: stage!.offsetLeft - parseFloat(getComputedStyle(row).paddingLeft), behavior });
+    } else {
+      stage?.scrollIntoView({ behavior, block: 'center' });
+    }
+  }
+
+  /**
+   * Side-by-side row: as it is swiped (by the visitor or along with the chapters above), the stage at its
+   * left edge becomes the active one, so the red dot, card and line follow the swipe.
+   */
+  protected onRowScroll(): void {
+    const stages = this.stages();
+    if (!this.isHorizontal() || performance.now() < this.lockedUntil) {
+      return;
+    }
+    const row = stages[0]!.nativeElement.parentElement!;
+    const start = row.scrollLeft + parseFloat(getComputedStyle(row).paddingLeft);
+    let index = 0;
+    let best = Infinity;
+    stages.forEach((stage, position) => {
+      const distance = Math.abs(stage.nativeElement.offsetLeft - start);
+      if (distance < best) {
+        best = distance;
+        index = position;
+      }
+    });
+    // At the end of the row the last stages can never reach the left edge.
+    if (row.scrollLeft >= row.scrollWidth - row.clientWidth - 2) {
+      index = stages.length - 1;
+    }
+    this.active.set(index);
+  }
+
+  /** Below 1024px the stages sit side by side in a swipeable row (see the SCSS). */
+  private isHorizontal(): boolean {
+    const [first, second] = this.stages();
+    return !!first && !!second && first.nativeElement.offsetTop === second.nativeElement.offsetTop;
   }
 }

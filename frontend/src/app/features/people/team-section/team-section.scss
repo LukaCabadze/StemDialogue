@@ -10,7 +10,7 @@
   gap: var(--sd-space-24);
   align-items: flex-end;
   justify-content: space-between;
-  margin-bottom: var(--sd-section-gap);
+  margin-bottom: var(--sd-block-gap);
 
   @include mobile {
     flex-direction: column;

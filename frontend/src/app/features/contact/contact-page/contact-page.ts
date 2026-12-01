@@ -6,25 +6,21 @@ import { LanguageService } from '../../../core/i18n/language.service';
 import { ContactPageDto } from '../../../core/models';
 import { ProjectContext } from '../../../core/project/project-context.service';
 import { SeoService } from '../../../core/seo/seo.service';
+import { displayDomain } from '../../../core/util/external-url';
 import { ErrorState } from '../../../shared/ui/error-state/error-state';
 import { Icon } from '../../../shared/ui/icon/icon';
-import { IconName } from '../../../shared/ui/icon/icon-paths';
+import { Journey, JourneyStop } from '../../../shared/ui/journey/journey';
 import { LoadingState } from '../../../shared/ui/loading-state/loading-state';
 import { PageHero } from '../../../shared/ui/page-hero/page-hero';
-import { PartnerGroups } from '../../../shared/ui/partner-groups/partner-groups';
 import { RichText } from '../../../shared/ui/rich-text/rich-text';
 
-interface ContactLine {
-  readonly icon: IconName;
-  readonly label: string;
-  readonly value: string;
-  readonly href: string | null;
-}
-
-/** Contact details, social links, CMS text and the partner organisations. */
+/**
+ * Contact page: the same scroll-drawn line as the home page, stopping at each way to reach the
+ * project (person, email, phone, address, social links), then the CMS text and a "write to us" button.
+ */
 @Component({
   selector: 'sd-contact-page',
-  imports: [ErrorState, Icon, LoadingState, PageHero, PartnerGroups, RichText],
+  imports: [ErrorState, Icon, Journey, LoadingState, PageHero, RichText],
   templateUrl: './contact-page.html',
   styleUrl: './contact-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -43,26 +39,52 @@ export class ContactPage {
 
   protected readonly data = computed<ContactPageDto | null>(() => (this.contact.hasValue() ? this.contact.value() : null));
 
-  protected readonly lines = computed<readonly ContactLine[]>(() => {
-    const contact = this.data()?.contact;
-    const copy = this.text().contact;
-    if (!contact) {
+  protected readonly stops = computed<readonly JourneyStop[]>(() => {
+    const data = this.data();
+    if (!data) {
       return [];
     }
-    const lines: ContactLine[] = [];
+    const { contact, socialLinks } = data;
+    const copy = this.text().contact;
+    const stops: JourneyStop[] = [];
     if (contact.person) {
-      lines.push({ icon: 'users', label: copy.person, value: contact.person, href: null });
+      stops.push({ id: 'person', icon: 'users', name: copy.actions.person, role: copy.person, caption: contact.person });
     }
     if (contact.email) {
-      lines.push({ icon: 'mail', label: copy.email, value: contact.email, href: `mailto:${contact.email}` });
+      stops.push({
+        id: 'email',
+        icon: 'mail',
+        name: copy.actions.email,
+        role: copy.email,
+        caption: contact.email,
+        href: `mailto:${contact.email}`,
+      });
     }
     if (contact.phone) {
-      lines.push({ icon: 'phone', label: copy.phone, value: contact.phone, href: `tel:${contact.phone.replace(/\s+/g, '')}` });
+      stops.push({
+        id: 'phone',
+        icon: 'phone',
+        name: copy.actions.phone,
+        role: copy.phone,
+        caption: contact.phone,
+        href: `tel:${contact.phone.replace(/\s+/g, '')}`,
+      });
     }
     if (contact.address) {
-      lines.push({ icon: 'map-pin', label: copy.address, value: contact.address, href: null });
+      stops.push({ id: 'address', icon: 'map-pin', name: copy.actions.address, role: copy.address, caption: contact.address });
     }
-    return lines;
+    for (const social of socialLinks) {
+      stops.push({
+        id: `social:${social.url}`,
+        icon: 'globe',
+        name: social.platform,
+        role: copy.actions.social,
+        detail: displayDomain(social.url),
+        href: social.url,
+        external: true,
+      });
+    }
+    return stops;
   });
 
   constructor() {

@@ -22,3 +22,51 @@
     font-weight: 600;
   }
 }
+
+.cover-photo {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--sd-radius-feature);
+  background: var(--sd-soft);
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: min(75vh, 640px);
+    object-fit: contain;
+  }
+}
+
+.quick-facts {
+  display: none;
+}
+
+@include tablet-down {
+  .quick-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 8px 14px;
+      border: 1px solid var(--sd-border);
+      border-radius: var(--sd-radius-md);
+      background: var(--sd-soft);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--sd-ink);
+    }
+  }
+
+  // Shown up top already; the sidebar keeps only the share buttons.
+  .facts.has-facts {
+    display: none;
+  }
+}

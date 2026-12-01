@@ -6,8 +6,17 @@
   z-index: 50;
   display: block;
   border-bottom: 1px solid var(--sd-border-header);
-  background: rgb(255 255 255 / 96%);
-  backdrop-filter: saturate(1.4) blur(10px);
+
+  // The frosted background lives on a pseudo-element: `backdrop-filter` on the host itself would make
+  // it the containing block of the fixed mobile drawer, squeezing the drawer into the header bar.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgb(255 255 255 / 96%);
+    backdrop-filter: saturate(1.4) blur(10px);
+  }
 }
 
 .bar {
@@ -22,7 +31,8 @@
 
 .brand {
   display: inline-flex;
-  flex-shrink: 0;
+  flex-shrink: 1;
+  min-width: 0;
   gap: 10px;
   align-items: center;
   border-radius: 8px;
@@ -44,10 +54,14 @@
 .wordmark {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   line-height: 1.25;
 }
 
 .name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: 15px;
   font-weight: 800;
   color: var(--sd-blue);
@@ -119,11 +133,30 @@
 }
 
 @include mobile {
+  .bar {
+    gap: var(--sd-space-8);
+  }
+
   .tagline {
     display: none;
   }
 
   .actions {
-    gap: var(--sd-space-8);
+    gap: 6px;
+  }
+
+  .menu-button {
+    width: 40px;
+    height: 40px;
+  }
+
+  .name {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .name {
+    font-size: 13px;
   }
 }

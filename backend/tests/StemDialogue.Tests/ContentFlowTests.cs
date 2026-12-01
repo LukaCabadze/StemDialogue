@@ -242,6 +242,57 @@ public sealed class ContentFlowTests(ApiFactory factory) : IClassFixture<ApiFact
     }
 
     [Fact]
+    public async Task Project_settings_can_add_and_remove_social_links()
+    {
+        var admin = await factory.AdminAsync();
+        var before = await (await admin.GetAsync(Admin)).JsonAsync();
+        var links = before.GetProperty("socialLinks").EnumerateArray()
+            .Select(l => new { platform = l.Str("platform"), url = l.Str("url") })
+            .ToList();
+
+        var added = await (await admin.PutJsonAsync(Admin, ProjectUpdate(before, [.. links, new { platform = "Facebook", url = "https://facebook.com/stem-dialogue-test" }]))).JsonAsync();
+        Assert.Equal(links.Count + 1, added.GetProperty("socialLinks").GetArrayLength());
+
+        var removed = await (await admin.PutJsonAsync(Admin, ProjectUpdate(added, links))).JsonAsync();
+        Assert.Equal(links.Count, removed.GetProperty("socialLinks").GetArrayLength());
+    }
+
+    /// <summary>The settings form's request: everything from the loaded project, with the given social links.</summary>
+    private static object ProjectUpdate(JsonElement p, IReadOnlyList<object> socialLinks)
+    {
+        JsonElement? Media(string name) => p.GetProperty(name).ValueKind == JsonValueKind.Null ? null : p.GetProperty(name).GetProperty("id");
+        return new
+        {
+            code = p.Str("code"),
+            name = p.GetProperty("name"),
+            shortName = p.GetProperty("shortName"),
+            tagline = p.GetProperty("tagline"),
+            status = p.Str("status"),
+            startDate = p.GetProperty("startDate"),
+            endDate = p.GetProperty("endDate"),
+            fundingShortText = p.GetProperty("fundingShortText"),
+            fundingFullText = p.GetProperty("fundingFullText"),
+            logoId = Media("logo"),
+            contactPerson = p.GetProperty("contactPerson"),
+            contactEmail = p.GetProperty("contactEmail"),
+            contactPhone = p.GetProperty("contactPhone"),
+            contactAddress = p.GetProperty("contactAddress"),
+            seoTitle = p.GetProperty("seoTitle"),
+            seoDescription = p.GetProperty("seoDescription"),
+            shareImageId = Media("shareImage"),
+            partners = p.GetProperty("partners").EnumerateArray().Select(x => new
+            {
+                organizationId = x.Str("organizationId"),
+                role = x.Str("role"),
+                roleLabel = x.GetProperty("roleLabel"),
+                showInHeader = x.GetProperty("showInHeader").GetBoolean(),
+            }).ToList(),
+            socialLinks,
+            concurrencyStamp = p.GetProperty("audit").Str("concurrencyStamp"),
+        };
+    }
+
+    [Fact]
     public async Task Team_page_separates_official_core_team_from_other_sections()
     {
         var team = await (await factory.Anonymous().GetAsync(Public + "/team")).JsonAsync();

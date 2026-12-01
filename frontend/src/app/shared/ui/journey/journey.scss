@@ -86,6 +86,15 @@
   }
 }
 
+.node-icon {
+  color: var(--sd-blue);
+
+  @include mobile {
+    width: 32px !important;
+    height: 32px !important;
+  }
+}
+
 .node-text {
   font-family: var(--sd-font-digits);
   font-size: 22px;
@@ -198,8 +207,14 @@ a.pill:hover {
   font-size: 15px;
   font-weight: 600;
   line-height: 1.4;
+}
 
-  // Phones keep the caption short (role + website) so neighbouring stops never overlap.
+.pill-name--main {
+  overflow-wrap: anywhere;
+}
+
+// Phones keep the caption short (role + website) so neighbouring stops never overlap.
+.pill-name--wide {
   @include mobile {
     display: none;
   }

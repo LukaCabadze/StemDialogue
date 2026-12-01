@@ -1,4 +1,4 @@
-<ol class="timeline" role="list" [style.--progress]="progress() + 'px'">
+<ol class="timeline" role="list" [style.--progress]="progress() + 'px'" (scroll)="onRowScroll()">
   @for (milestone of milestones(); track milestone.id; let index = $index) {
     <li
       #stage

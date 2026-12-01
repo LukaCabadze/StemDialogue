@@ -78,7 +78,9 @@
   --sd-gutter: 24px;
   --sd-header-height: 80px;
   // Exactly this much space between neighbouring blocks on every page (and at its top and bottom).
-  --sd-section-gap: 50px;
+  --sd-section-gap: 40px;
+  // Space between a heading / toolbar and the content it introduces.
+  --sd-block-gap: 24px;
 
   // Effects
   --sd-shadow-card: 0 18px 40px -24px rgb(8 69 181 / 28%);
@@ -89,5 +91,7 @@
   @media (max-width: 767px) {
     --sd-gutter: 20px;
     --sd-header-height: 64px;
+    --sd-section-gap: 32px;
+    --sd-block-gap: 20px;
   }
 }

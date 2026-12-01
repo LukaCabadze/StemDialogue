@@ -1,9 +1,9 @@
 @let copy = text().events;
 
 @if (data(); as item) {
-  <sd-event-detail-header [event]="item" />
+  <div class="sd-container sd-sheet sheet">
+    <sd-event-detail-header [event]="item" />
 
-  <div class="sd-container body">
     <div class="sd-detail-grid">
       <article class="sd-stack main">
         @if (showNotice()) {

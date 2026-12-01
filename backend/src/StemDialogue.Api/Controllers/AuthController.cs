@@ -36,7 +36,7 @@ public sealed class AuthController(IAuthService auth) : ControllerBase
     /// <summary>Issues a new access token using the refresh cookie (rotates the cookie).</summary>
     [HttpPost("refresh")]
     [AllowAnonymous]
-    [EnableRateLimiting(RateLimits.Auth)]
+    [EnableRateLimiting(RateLimits.Refresh)]
     public async Task<AccessTokenResponse> Refresh(CancellationToken ct)
     {
         var token = Request.Cookies[RefreshCookie];

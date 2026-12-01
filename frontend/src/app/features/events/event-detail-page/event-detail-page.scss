@@ -19,3 +19,9 @@
 .resources {
   gap: var(--sd-space-16);
 }
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sd-block-gap);
+}

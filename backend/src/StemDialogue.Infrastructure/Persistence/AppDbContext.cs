@@ -90,6 +90,13 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options)
             foreach (var navigation in entityType.GetNavigations().Where(n => n.TargetEntityType.ClrType == typeof(LocalizedText)))
                 navigation.ForeignKey.IsRequiredDependent = true;
 
+            // Ids are assigned in code (Entity.Id = Guid.NewGuid()). Telling EF so makes a new child added to a
+            // loaded parent's collection (a social link, a person's link…) an INSERT. Otherwise EF sees the key
+            // already set, assumes the row exists, issues an UPDATE that matches nothing and reports a false
+            // concurrency conflict (409).
+            if (typeof(Entity).IsAssignableFrom(entityType.ClrType) && !entityType.IsOwned())
+                builder.Entity(entityType.ClrType).Property(nameof(Entity.Id)).ValueGeneratedNever();
+
             if (typeof(AuditableEntity).IsAssignableFrom(entityType.ClrType) && !entityType.IsOwned())
             {
                 builder.Entity(entityType.ClrType).Property(nameof(AuditableEntity.ConcurrencyStamp)).IsConcurrencyToken();

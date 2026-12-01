@@ -35,7 +35,7 @@
 .related {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: var(--sd-block-gap);
   margin-top: var(--sd-section-gap);
 }
 

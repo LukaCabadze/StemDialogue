@@ -45,10 +45,14 @@
     </nav>
   </aside>
 
+  @if (menuOpen()) {
+    <button type="button" class="adm-backdrop" aria-label="მენიუს დახურვა" (click)="menuOpen.set(false)"></button>
+  }
+
   <div class="adm-main">
     <header class="adm-top">
       <button type="button" class="adm-icon-btn adm-top__menu" aria-label="მენიუ" (click)="menuOpen.set(!menuOpen())">☰</button>
-      <a class="adm-top__site" [href]="publicUrl()" target="_blank" rel="noopener">საიტის ნახვა ↗</a>
+      <a class="adm-top__site" [href]="publicUrl()" target="_blank" rel="noopener">საიტის ნახვა <span aria-hidden="true">↗</span></a>
       <span class="adm-top__spacer"></span>
       @if (auth.user(); as user) {
         <a class="adm-top__user" [routerLink]="'account' | admUrl" title="ანგარიში და პაროლი">
@@ -59,7 +63,7 @@
       <button type="button" class="adm-btn adm-btn--sm adm-btn--ghost" (click)="logout()">გასვლა</button>
     </header>
 
-    <main class="adm-content">
+    <main class="adm-content" admTableLabels>
       <router-outlet />
     </main>
   </div>

@@ -35,18 +35,26 @@ import { RichEditor } from './rich-editor';
         }
         @case ('textarea') {
           <div class="adm-ltext">
-            <span class="adm-ltext__lang">KA</span>
-            <textarea [rows]="rows()" [(ngModel)]="value().ka" [attr.maxlength]="maxLength()" [attr.aria-label]="label() + ' (ქართული)'"></textarea>
-            <span class="adm-ltext__lang">EN</span>
-            <textarea [rows]="rows()" [(ngModel)]="value().en" [attr.maxlength]="maxLength()" [attr.aria-label]="label() + ' (English)'"></textarea>
+            <div class="adm-ltext__row adm-ltext__row--multi">
+              <span class="adm-ltext__lang" aria-hidden="true">KA</span>
+              <textarea [rows]="rows()" [(ngModel)]="value().ka" [attr.maxlength]="maxLength()" [attr.aria-label]="label() + ' (ქართული)'"></textarea>
+            </div>
+            <div class="adm-ltext__row adm-ltext__row--multi">
+              <span class="adm-ltext__lang adm-ltext__lang--en" aria-hidden="true">EN</span>
+              <textarea [rows]="rows()" [(ngModel)]="value().en" [attr.maxlength]="maxLength()" [attr.aria-label]="label() + ' (English)'"></textarea>
+            </div>
           </div>
         }
         @default {
           <div class="adm-ltext">
-            <span class="adm-ltext__lang">KA</span>
-            <input type="text" [(ngModel)]="value().ka" [attr.maxlength]="maxLength()" [attr.aria-label]="label() + ' (ქართული)'" />
-            <span class="adm-ltext__lang">EN</span>
-            <input type="text" [(ngModel)]="value().en" [attr.maxlength]="maxLength()" [attr.aria-label]="label() + ' (English)'" />
+            <div class="adm-ltext__row">
+              <span class="adm-ltext__lang" aria-hidden="true">KA</span>
+              <input type="text" [(ngModel)]="value().ka" [attr.maxlength]="maxLength()" [attr.aria-label]="label() + ' (ქართული)'" />
+            </div>
+            <div class="adm-ltext__row">
+              <span class="adm-ltext__lang adm-ltext__lang--en" aria-hidden="true">EN</span>
+              <input type="text" [(ngModel)]="value().en" [attr.maxlength]="maxLength()" [attr.aria-label]="label() + ' (English)'" />
+            </div>
           </div>
         }
       }

@@ -66,18 +66,19 @@
   </div>
 
   <!-- D-pad: ◀ ▶ category, ▲ ▼ material -->
-  <button type="button" class="key key--pad key--up" [class.is-pressed]="pressed() === 'up'" [attr.aria-label]="labels.previous" (click)="previous('up')"></button>
-  <button type="button" class="key key--pad key--down" [class.is-pressed]="pressed() === 'down'" [attr.aria-label]="labels.next" (click)="next('down')"></button>
-  <button type="button" class="key key--pad key--left" [class.is-pressed]="pressed() === 'left'" [attr.aria-label]="labels.previousTab" (click)="previousTab()"></button>
-  <button type="button" class="key key--pad key--right" [class.is-pressed]="pressed() === 'right'" [attr.aria-label]="labels.nextTab" (click)="nextTab()"></button>
+  <button type="button" class="key key--pad key--up" [class.is-pressed]="pressed() === 'up'" [attr.aria-label]="labels.previous" (click)="previous('up')"><span class="key-label">{{ labels.legendPrevious }}</span></button>
+  <button type="button" class="key key--pad key--down" [class.is-pressed]="pressed() === 'down'" [attr.aria-label]="labels.next" (click)="next('down')"><span class="key-label">{{ labels.legendNext }}</span></button>
+  <button type="button" class="key key--pad key--left" [class.is-pressed]="pressed() === 'left'" [attr.aria-label]="labels.previousTab" (click)="previousTab()"><span class="key-label">{{ labels.legendTabs }}</span></button>
+  <button type="button" class="key key--pad key--right" [class.is-pressed]="pressed() === 'right'" [attr.aria-label]="labels.nextTab" (click)="nextTab()"><span class="key-label">{{ labels.legendTabs }}</span></button>
 
   <!-- Face buttons -->
-  <button type="button" class="key key--face key--y" [class.is-pressed]="pressed() === 'y'" [attr.aria-label]="labels.open" [disabled]="!item" (click)="open()"></button>
-  <button type="button" class="key key--face key--x" [class.is-pressed]="pressed() === 'x'" [attr.aria-label]="labels.fullscreen" (click)="fullscreen()"></button>
-  <button type="button" class="key key--face key--b" [class.is-pressed]="pressed() === 'b'" [attr.aria-label]="labels.previous" (click)="previous('b')"></button>
-  <button type="button" class="key key--face key--a" [class.is-pressed]="pressed() === 'a'" [attr.aria-label]="labels.next" (click)="next('a')"></button>
+  <button type="button" class="key key--face key--y" [class.is-pressed]="pressed() === 'y'" [attr.aria-label]="labels.open" [disabled]="!item" (click)="open()"><span class="key-label">{{ labels.legendOpen }}</span></button>
+  <button type="button" class="key key--face key--x" [class.is-pressed]="pressed() === 'x'" [attr.aria-label]="labels.fullscreen" (click)="fullscreen()"><span class="key-label">{{ labels.legendFullscreen }}</span></button>
+  <button type="button" class="key key--face key--b" [class.is-pressed]="pressed() === 'b'" [attr.aria-label]="labels.previous" (click)="previous('b')"><span class="key-label">{{ labels.legendPrevious }}</span></button>
+  <button type="button" class="key key--face key--a" [class.is-pressed]="pressed() === 'a'" [attr.aria-label]="labels.next" (click)="next('a')"><span class="key-label">{{ labels.legendNext }}</span></button>
 </div>
 
+<!-- On phones each key carries its own label instead (see the SCSS). -->
 <ul class="legend" role="list">
   <li><kbd>◀ ▶</kbd> {{ labels.legendTabs }}</li>
   <li><kbd class="kbd--a">A</kbd> <kbd>▼</kbd> {{ labels.legendNext }}</li>

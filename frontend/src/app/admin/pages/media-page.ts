@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, input, linkedSignal, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, Injector, afterNextRender, inject, input, linkedSignal, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 import { LText, MediaAdmin, MediaUsage, Paged, lt } from '../core/admin.models';
@@ -78,7 +78,7 @@ interface Selected {
         }
       </div>
 
-      <aside class="adm-editor__side">
+      <aside #detail class="adm-editor__side adm-media-detail" [class.is-empty]="!selected()">
         @if (selected(); as s) {
           <section class="adm-card">
             @if (s.media.kind === 'Image') {
@@ -119,6 +119,7 @@ interface Selected {
 })
 export class MediaPage extends ListPage<MediaAdmin> {
   private readonly toasts = inject(Toasts);
+  private readonly injector = inject(Injector);
   readonly kindParam = input<string | undefined>(undefined, { alias: 'kind' });
   protected readonly kind = linkedSignal(() => this.kindParam() ?? '');
   protected search = '';
@@ -128,6 +129,7 @@ export class MediaPage extends ListPage<MediaAdmin> {
   protected readonly uploading = signal(false);
   protected readonly busy = signal(false);
   protected readonly selected = signal<Selected | null>(null);
+  private readonly detail = viewChild<ElementRef<HTMLElement>>('detail');
 
   protected fetch(page: number) {
     return this.api.media.list({ page, pageSize: 30, kind: this.kind(), search: this.search });
@@ -177,6 +179,10 @@ export class MediaPage extends ListPage<MediaAdmin> {
   protected select(media: MediaAdmin): void {
     const selected: Selected = { media, altText: lt(media.altText), caption: lt(media.caption), credit: lt(media.credit), usages: null };
     this.selected.set(selected);
+    // Single-column layouts show the details above the grid; bring them into view.
+    if (matchMedia('(max-width: 1100px)').matches) {
+      afterNextRender(() => this.detail()?.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'start' }), { injector: this.injector });
+    }
     this.api.mediaUsages(media.id).subscribe((usages) => {
       if (this.selected() === selected) {
         this.selected.set({ ...selected, usages });

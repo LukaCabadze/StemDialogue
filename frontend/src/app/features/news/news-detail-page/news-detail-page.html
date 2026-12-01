@@ -1,6 +1,6 @@
 @if (data(); as item) {
   <div class="sd-container">
-    <div class="sd-detail-grid page">
+    <div class="sd-sheet sd-detail-grid">
       <sd-news-article [article]="item" />
       <sd-news-sidebar [article]="item" [categories]="categoryList()" />
     </div>

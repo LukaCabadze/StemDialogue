@@ -93,3 +93,21 @@ main > :not(router-outlet) {
   gap: var(--sd-section-gap);
   min-width: 0;
 }
+
+/** White rounded sheet that lifts detail-page content off the notebook grid. */
+.sd-sheet {
+  padding: 56px 64px;
+  border: 1px solid var(--sd-border-header);
+  border-radius: var(--sd-radius-xl);
+  background: var(--sd-page);
+  box-shadow: var(--sd-shadow-card);
+
+  @include tablet-down {
+    padding: 40px 36px;
+  }
+
+  @include mobile {
+    padding: 28px 18px;
+    border-radius: var(--sd-radius-feature);
+  }
+}

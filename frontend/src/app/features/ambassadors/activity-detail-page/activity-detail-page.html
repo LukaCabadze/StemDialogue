@@ -3,15 +3,36 @@
 @if (data(); as detail) {
   @let item = detail.activity;
   <div class="sd-container">
-    <div class="sd-detail-grid page">
+    <div class="sd-sheet sd-detail-grid">
       <article class="sd-stack">
         <h1 class="sd-h1">{{ item.title }}</h1>
         @if (item.summary) {
           <p class="sd-lead">{{ item.summary }}</p>
         }
-        <div class="cover">
-          <sd-cover-art [variant]="variant()" [image]="item.cover" />
-        </div>
+        <!-- Phones and tablets: the key facts right under the title instead of after every photo. -->
+        @if (item.schoolName || item.region || item.activityDate) {
+          <ul class="quick-facts" role="list">
+            @if (item.schoolName) {
+              <li><span class="sd-overline">{{ copy.school }}</span>{{ item.schoolName }}</li>
+            }
+            @if (item.region) {
+              <li><span class="sd-overline">{{ copy.region }}</span>{{ item.region }}</li>
+            }
+            @if (item.activityDate) {
+              <li><span class="sd-overline">{{ text().events.date }}</span>{{ item.activityDate | sdDate: 'long' : language() }}</li>
+            }
+          </ul>
+        }
+        @if (item.cover; as cover) {
+          <!-- A real photo is shown whole, at its own proportions. -->
+          <figure class="cover-photo">
+            <img [src]="cover.url" [alt]="cover.alt || ''" [attr.width]="cover.width" [attr.height]="cover.height" decoding="async" />
+          </figure>
+        } @else {
+          <div class="cover">
+            <sd-cover-art [variant]="variant()" [image]="null" />
+          </div>
+        }
         @if (detail.bodyHtml) {
           <sd-rich-text [html]="detail.bodyHtml" />
         }
@@ -21,7 +42,7 @@
       </article>
 
       <aside class="sd-sidebar">
-        <dl class="sd-soft-card facts">
+        <dl class="sd-soft-card facts" [class.has-facts]="item.schoolName || item.region || item.activityDate">
           @if (item.schoolName) {
             <div>
               <dt class="sd-overline">{{ copy.school }}</dt>

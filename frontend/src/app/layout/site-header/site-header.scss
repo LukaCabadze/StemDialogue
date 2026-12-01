@@ -93,7 +93,8 @@
   @include focus-ring;
 }
 
-.drawer {
+.drawer,
+.scrim {
   display: none;
 }
 
@@ -107,28 +108,77 @@
     display: inline-flex;
   }
 
+  // Only as tall as its links + button (scrolls on a screen too short for them).
   .drawer {
     position: fixed;
-    inset: calc(var(--sd-header-height) + 1px) 0 0;
+    top: calc(var(--sd-header-height) + 1px);
+    right: 0;
+    left: 0;
+    max-height: calc(100dvh - var(--sd-header-height) - 1px);
     display: flex;
     flex-direction: column;
     gap: var(--sd-space-24);
     overflow-y: auto;
-    padding: var(--sd-space-8) var(--sd-gutter) var(--sd-space-32);
+    padding: var(--sd-space-8) var(--sd-gutter) var(--sd-space-16);
+    border-radius: 0 0 var(--sd-radius-lg) var(--sd-radius-lg);
     background: var(--sd-page);
+    box-shadow: 0 18px 40px rgb(15 23 42 / 18%);
     visibility: hidden;
     opacity: 0;
-    transform: translateY(-8px);
+    transform: translateY(-12px);
     transition:
-      opacity var(--sd-transition),
-      transform var(--sd-transition),
-      visibility var(--sd-transition);
+      opacity 240ms ease,
+      transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      visibility 240ms ease;
+
+    > .sd-btn {
+      opacity: 0;
+      transform: translateY(12px);
+      transition:
+        opacity 300ms ease,
+        transform 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
 
     &.is-open {
       visibility: visible;
       opacity: 1;
       transform: none;
+
+      > .sd-btn {
+        opacity: 1;
+        transform: none;
+        transition-delay: 320ms;
+      }
     }
+  }
+
+  // Dims the page below the menu; tapping it closes the menu.
+  .scrim {
+    position: fixed;
+    top: calc(var(--sd-header-height) + 1px);
+    right: 0;
+    left: 0;
+    height: calc(100dvh - var(--sd-header-height) - 1px);
+    display: block;
+    background: rgb(15 23 42 / 35%);
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity 240ms ease,
+      visibility 240ms ease;
+
+    &.is-open {
+      visibility: visible;
+      opacity: 1;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer,
+  .drawer > .sd-btn,
+  .scrim {
+    transition: none;
   }
 }
 

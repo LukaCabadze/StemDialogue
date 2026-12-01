@@ -1,4 +1,11 @@
 
+// Let the small flask frame use most of the side gutter on narrow screens.
+.filters-frame {
+  @media (max-width: 1199px) {
+    margin-inline: calc(var(--sd-gutter) * -1 + 4px);
+  }
+}
+
 .results {
   container-type: inline-size;
 }
@@ -19,6 +26,6 @@
 
 @container (max-width: 600px) {
   .grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }

@@ -2,6 +2,7 @@
 @let current = values();
 
 <div class="filters">
+  <span class="beam" aria-hidden="true"></span>
   <sd-filter-chips
     [options]="scopes()"
     [value]="current.scope"
@@ -10,7 +11,7 @@
   />
 
   <div class="controls">
-    <label class="select">
+    <label class="select" style="--i: 0">
       <span class="sd-sr-only">{{ copy.allYears }}</span>
       <select (change)="setSelect('year', $any($event.target).value)">
         <option value="">{{ copy.allYears }}</option>
@@ -20,7 +21,7 @@
       </select>
     </label>
 
-    <label class="select">
+    <label class="select" style="--i: 1">
       <span class="sd-sr-only">{{ copy.allDisciplines }}</span>
       <select (change)="setSelect('discipline', $any($event.target).value)">
         <option value="">{{ copy.allDisciplines }}</option>
@@ -30,7 +31,7 @@
       </select>
     </label>
 
-    <label class="select">
+    <label class="select" style="--i: 2">
       <span class="sd-sr-only">{{ copy.allFormats }}</span>
       <select (change)="setSelect('format', $any($event.target).value)">
         <option value="">{{ copy.allFormats }}</option>
@@ -40,6 +41,6 @@
       </select>
     </label>
 
-    <sd-search-box class="search" [placeholder]="copy.searchPlaceholder" [value]="current.q ?? ''" (search)="setSearch($event)" />
+    <sd-search-box class="search" style="--i: 3" [placeholder]="copy.searchPlaceholder" [value]="current.q ?? ''" (search)="setSearch($event)" />
   </div>
 </div>

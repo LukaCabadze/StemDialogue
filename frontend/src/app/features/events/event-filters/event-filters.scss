@@ -1,6 +1,7 @@
 @use 'mixins' as *;
 
 .filters {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--sd-space-16);
@@ -38,10 +39,103 @@
   color: var(--sd-ink);
   appearance: none;
   cursor: pointer;
+  transition:
+    border-color var(--sd-transition),
+    box-shadow 220ms ease,
+    transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-position 220ms ease;
+
+  &:hover {
+    border-color: var(--sd-blue);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgb(8 69 181 / 14%);
+  }
 
   &:focus {
     outline: none;
     border-color: var(--sd-blue);
     box-shadow: var(--sd-focus-ring);
+  }
+}
+
+// Entrance: the selects and search drop in one after another.
+.select,
+.search {
+  animation: filter-in 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(120ms + var(--i, 0) * 80ms);
+}
+
+// The control that is in use gets a soft pulsing halo.
+.select:focus-within select {
+  animation: filter-pulse 1.8s ease-out infinite;
+}
+
+// A light beam sweeps once across the filter panel when the page opens.
+.beam {
+  position: absolute;
+  inset: -8px -4px;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: var(--sd-radius-lg);
+  pointer-events: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -40%;
+    width: 40%;
+    background: linear-gradient(100deg, transparent, rgb(255 255 255 / 70%), transparent);
+    animation: filter-beam 1.1s 700ms ease-in-out both;
+  }
+}
+
+@keyframes filter-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes filter-pulse {
+  0% {
+    box-shadow: var(--sd-focus-ring), 0 0 0 0 rgb(8 69 181 / 30%);
+  }
+
+  100% {
+    box-shadow: var(--sd-focus-ring), 0 0 0 10px rgb(8 69 181 / 0%);
+  }
+}
+
+@keyframes filter-beam {
+  from {
+    left: -40%;
+  }
+
+  to {
+    left: 110%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .select,
+  .search,
+  .select:focus-within select,
+  .beam::after {
+    animation: none;
+  }
+
+  .select select {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
   }
 }

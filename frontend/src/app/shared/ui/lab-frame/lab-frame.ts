@@ -6,10 +6,11 @@ import {
   afterNextRender,
   computed,
   inject,
+  input,
   signal,
 } from '@angular/core';
 
-import { buildLabFrame } from './lab-frame.geometry';
+import { buildCompactLabFrame, buildLabFrame } from './lab-frame.geometry';
 
 let nextId = 0;
 
@@ -25,6 +26,9 @@ interface Size {
  * and bubbles rise. Hidden on narrow screens; static for visitors who prefer reduced motion.
  *
  * Usage: `<sd-lab-frame> …page content… </sd-lab-frame>`
+ *
+ * `compact`: a small version for screens under 1200px that wraps a single block (e.g. filters):
+ * the tube goes around the block and ends in two small flasks below it. Hidden on desktop.
  */
 @Component({
   selector: 'sd-lab-frame',
@@ -33,6 +37,7 @@ interface Size {
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '[class.is-visible]': 'visible()',
+    '[class.is-compact]': 'compact()',
   },
 })
 export class LabFrame {
@@ -42,8 +47,14 @@ export class LabFrame {
     equal: (a, b) => a.width === b.width && a.height === b.height,
   });
 
+  /** Small frame around one block on phones and tablets instead of the full-page desktop frame. */
+  readonly compact = input(false);
+
   protected readonly visible = signal(false);
-  protected readonly frame = computed(() => buildLabFrame(this.size().width, this.size().height));
+  protected readonly frame = computed(() => {
+    const { width, height } = this.size();
+    return this.compact() ? buildCompactLabFrame(width, height) : buildLabFrame(width, height);
+  });
 
   private readonly id = `sd-lab-${nextId++}`;
   protected readonly clip = {

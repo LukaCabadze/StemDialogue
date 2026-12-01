@@ -116,53 +116,55 @@ export function wavePath(from: number, to: number, level: number, amplitude: num
   return `${d} L ${round(x)} ${round(bottom)} L ${round(start)} ${round(bottom)} Z`;
 }
 
-function erlenmeyer(cx: number, bottom: number): Flask & { readonly neckTop: number } {
-  const neck = 18;
-  const neckTop = bottom - 196;
-  const shoulder = bottom - 128;
-  const base = 64;
-  const level = bottom - 62;
+function erlenmeyer(cx: number, bottom: number, scale = 1): Flask & { readonly neckTop: number } {
+  const k = (value: number): number => round(value * scale);
+  const neck = k(18);
+  const neckTop = bottom - k(196);
+  const shoulder = bottom - k(128);
+  const base = k(64);
+  const level = bottom - k(62);
   const body =
-    `M ${cx - neck} ${neckTop} V ${shoulder} L ${cx - base + 4} ${bottom - 18}` +
-    ` Q ${cx - base - 2} ${bottom} ${cx - base + 18} ${bottom} H ${cx + base - 18}` +
-    ` Q ${cx + base + 2} ${bottom} ${cx + base - 4} ${bottom - 18} L ${cx + neck} ${shoulder} V ${neckTop} Z`;
+    `M ${cx - neck} ${neckTop} V ${shoulder} L ${cx - base + k(4)} ${bottom - k(18)}` +
+    ` Q ${cx - base - k(2)} ${bottom} ${cx - base + k(18)} ${bottom} H ${cx + base - k(18)}` +
+    ` Q ${cx + base + k(2)} ${bottom} ${cx + base - k(4)} ${bottom - k(18)} L ${cx + neck} ${shoulder} V ${neckTop} Z`;
   return {
     neckTop,
     body,
-    rim: { x: cx - neck - 9, y: neckTop - 12, width: neck * 2 + 18, height: 14 },
-    back: wavePath(cx - base - 8, cx + base + 8, level - 5, 5, WAVE_A, bottom + 4),
-    front: wavePath(cx - base - 8, cx + base + 8, level, 6, WAVE_B, bottom + 4),
+    rim: { x: cx - neck - k(9), y: neckTop - k(12), width: neck * 2 + k(18), height: k(14) },
+    back: wavePath(cx - base - 8, cx + base + 8, level - k(5), k(5), WAVE_A, bottom + 4),
+    front: wavePath(cx - base - 8, cx + base + 8, level, k(6), WAVE_B, bottom + 4),
     bubbles: [
-      { cx: cx - 28, cy: bottom - 22, r: 4, delay: 0 },
-      { cx: cx + 10, cy: bottom - 16, r: 6, delay: 0.9 },
-      { cx: cx + 32, cy: bottom - 30, r: 3.5, delay: 1.7 },
-      { cx: cx - 6, cy: bottom - 38, r: 5, delay: 2.3 },
+      { cx: cx - k(28), cy: bottom - k(22), r: k(4), delay: 0 },
+      { cx: cx + k(10), cy: bottom - k(16), r: k(6), delay: 0.9 },
+      { cx: cx + k(32), cy: bottom - k(30), r: k(3.5), delay: 1.7 },
+      { cx: cx - k(6), cy: bottom - k(38), r: k(5), delay: 2.3 },
     ],
     arm: null,
-    drop: { cx: cx + neck + 17, cy: neckTop - 2, r: 8 },
+    drop: { cx: cx + neck + k(17), cy: neckTop - k(2), r: k(8) },
   };
 }
 
-function roundBottom(cx: number, bottom: number): Flask & { readonly neckTop: number } {
-  const radius = 74;
-  const neck = 17;
+function roundBottom(cx: number, bottom: number, scale = 1): Flask & { readonly neckTop: number } {
+  const k = (value: number): number => round(value * scale);
+  const radius = k(74);
+  const neck = k(17);
   const cy = bottom - radius;
   const join = cy - Math.sqrt(radius * radius - neck * neck);
-  const neckTop = join - 62;
-  const level = cy + 10;
+  const neckTop = join - k(62);
+  const level = cy + k(10);
   return {
     neckTop,
     body: `M ${cx - neck} ${round(neckTop)} V ${round(join)} A ${radius} ${radius} 0 1 0 ${cx + neck} ${round(join)} V ${round(neckTop)} Z`,
-    rim: { x: cx - neck - 9, y: round(neckTop - 12), width: neck * 2 + 18, height: 14 },
-    back: wavePath(cx - radius - 8, cx + radius + 8, level - 5, 6, WAVE_A, bottom + 4),
-    front: wavePath(cx - radius - 8, cx + radius + 8, level, 7, WAVE_B, bottom + 4),
+    rim: { x: cx - neck - k(9), y: round(neckTop - k(12)), width: neck * 2 + k(18), height: k(14) },
+    back: wavePath(cx - radius - 8, cx + radius + 8, level - k(5), k(6), WAVE_A, bottom + 4),
+    front: wavePath(cx - radius - 8, cx + radius + 8, level, k(7), WAVE_B, bottom + 4),
     bubbles: [
-      { cx: cx - 34, cy: bottom - 24, r: 5, delay: 0.4 },
-      { cx: cx + 18, cy: bottom - 14, r: 4, delay: 1.3 },
-      { cx: cx + 4, cy: bottom - 40, r: 6, delay: 2.1 },
-      { cx: cx + 40, cy: bottom - 34, r: 3.5, delay: 0 },
+      { cx: cx - k(34), cy: bottom - k(24), r: k(5), delay: 0.4 },
+      { cx: cx + k(18), cy: bottom - k(14), r: k(4), delay: 1.3 },
+      { cx: cx + k(4), cy: bottom - k(40), r: k(6), delay: 2.1 },
+      { cx: cx + k(40), cy: bottom - k(34), r: k(3.5), delay: 0 },
     ],
-    arm: { x1: cx - neck, y1: round(neckTop + 32), x2: cx - neck - 30, y2: round(neckTop + 6) },
+    arm: { x1: cx - neck, y1: round(neckTop + k(32)), x2: cx - neck - k(30), y2: round(neckTop + k(6)) },
     drop: null,
   };
 }
@@ -221,6 +223,56 @@ export function buildLabFrame(width: number, height: number): LabFrameShape | nu
     band: {
       back: wavePath(0, width, height - 46, 9, BAND_BACK, height + 2),
       front: wavePath(0, width, height - 30, 8, BAND_FRONT, height + 2),
+    },
+  };
+}
+
+// ── Compact frame (phones and tablets) ──────────────────────────────────
+// Must match the `.is-compact .content` padding in lab-frame.scss.
+export const COMPACT_PADDING = { top: 30, side: 30, bottom: 136 } as const;
+const COMPACT_SCALE = 0.45;
+const COMPACT_EDGE = 9;
+const COMPACT_CORNER = 14;
+const COMPACT_MIN_WIDTH = 240;
+
+/**
+ * Small frame that wraps one block (e.g. the event filters) on narrow screens: the tube runs up the
+ * left side, over the top and down the right side, and ends in a small flask in each bottom corner.
+ * The flasks sit below the content (inside the bottom padding), so they never cover it.
+ */
+export function buildCompactLabFrame(width: number, height: number): LabFrameShape | null {
+  if (width < COMPACT_MIN_WIDTH || height < COMPACT_PADDING.top + COMPACT_PADDING.bottom) {
+    return null;
+  }
+
+  const floor = height - 6;
+  const left = 46;
+  const right = width - 50;
+  const leftFlask = erlenmeyer(left, floor, COMPACT_SCALE);
+  const rightFlask = roundBottom(right, floor, COMPACT_SCALE);
+  const bend = Math.min(leftFlask.neckTop, rightFlask.neckTop) - 16;
+
+  const points: Point[] = [
+    { x: left, y: leftFlask.neckTop + 4 },
+    { x: left, y: bend },
+    { x: COMPACT_EDGE, y: bend },
+    { x: COMPACT_EDGE, y: COMPACT_EDGE },
+    { x: width - COMPACT_EDGE, y: COMPACT_EDGE },
+    { x: width - COMPACT_EDGE, y: bend },
+    { x: right, y: bend },
+    { x: right, y: rightFlask.neckTop + 4 },
+  ];
+
+  return {
+    width,
+    height,
+    viewBox: `0 0 ${width} ${height}`,
+    tube: roundedPath(points, COMPACT_CORNER),
+    left: leftFlask,
+    right: rightFlask,
+    band: {
+      back: wavePath(0, width, height - 22, 5, BAND_BACK, height + 2),
+      front: wavePath(0, width, height - 13, 4, BAND_FRONT, height + 2),
     },
   };
 }

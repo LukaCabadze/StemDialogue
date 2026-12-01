@@ -2,11 +2,14 @@
 
 <sd-lab-frame>
   <sd-page-hero [title]="copy.title">
-    <sd-event-filters
-      [facets]="facets.hasValue() ? facets.value() : null"
-      [values]="values()"
-      (changed)="applyFilters($event)"
-    />
+    <!-- On phones and tablets the two flasks wrap the filters; on desktop the page frame does it. -->
+    <sd-lab-frame class="filters-frame" [compact]="true">
+      <sd-event-filters
+        [facets]="facets.hasValue() ? facets.value() : null"
+        [values]="values()"
+        (changed)="applyFilters($event)"
+      />
+    </sd-lab-frame>
   </sd-page-hero>
 
   <section class="sd-container results" [attr.aria-busy]="events.isLoading()">

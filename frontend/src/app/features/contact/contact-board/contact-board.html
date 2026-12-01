@@ -1,0 +1,249 @@
+@let t = text();
+
+<div class="wrap">
+  <div class="board" role="group" [attr.aria-label]="t.label">
+    <!-- Location -->
+    <a class="tile loc" [href]="mapHref()" target="_blank" rel="noopener" [attr.aria-label]="t.map" [title]="t.map">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M50 88C50 88 24 60 24 40a26 26 0 0 1 52 0C76 60 50 88 50 88Z" />
+        <circle cx="50" cy="40" r="10" />
+      </svg>
+    </a>
+
+    <!-- Phone -->
+    @if (phoneHref(); as href) {
+      <a class="tile phone" [href]="href" [attr.aria-label]="t.call + ' ' + contact().phone" [title]="contact().phone">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <path
+            d="M30 17h9l7 16-8 6c4 11 11 18 22 22l6-8 16 7v9c0 8-6 14-14 14-29-2-52-25-54-54 0-7 6-12 16-12Z"
+          />
+        </svg>
+      </a>
+    } @else {
+      <span class="tile phone is-off" [title]="t.soon" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><path d="M30 17h9l7 16-8 6c4 11 11 18 22 22l6-8 16 7v9c0 8-6 14-14 14-29-2-52-25-54-54 0-7 6-12 16-12Z" /></svg>
+      </span>
+    }
+
+    <!-- Screen -->
+    <div class="screen" [style.background-color]="screenColor()">
+      <div class="graphics">
+        <svg class="battery" viewBox="0 0 30 14" aria-hidden="true">
+          <rect x="1" y="1" width="25" height="12" rx="1.5" />
+          <rect class="fill" x="4" y="4" width="16" height="6" />
+          <rect class="fill" x="27" y="4.5" width="2.5" height="5" />
+        </svg>
+        <svg class="signal" viewBox="0 0 26 18" aria-hidden="true">
+          <rect class="fill" x="0" y="11" width="4" height="7" />
+          <rect class="fill" x="7" y="7" width="4" height="11" />
+          <rect class="fill" x="14" y="3.5" width="4" height="14.5" />
+          <rect class="fill" x="21" y="0" width="4" height="18" />
+        </svg>
+        <img class="logo" src="/brand/s2u-screen-logo.png" alt="School2University" width="1400" height="229" />
+        <span class="clock">{{ clock() }}</span>
+        <button
+          type="button"
+          class="volume"
+          [class.is-muted]="muted()"
+          [attr.aria-pressed]="muted()"
+          [attr.aria-label]="t.volume"
+          [title]="t.volume"
+          (click)="toggleMute()"
+        >
+          <svg viewBox="0 0 30 24" aria-hidden="true">
+            <path class="fill" d="M2 8h6l8-6v20l-8-6H2Z" />
+            @if (muted()) {
+              <path d="M20 8l8 8M28 8l-8 8" />
+            } @else {
+              <path d="M19.5 8.5a5 5 0 0 1 0 7M22.5 5.5a9 9 0 0 1 0 13M25.5 2.5a13 13 0 0 1 0 19" />
+            }
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Icon tile: a new icon on every press -->
+    <button type="button" class="tile icons" [attr.aria-label]="t.icons" [title]="t.icons" (click)="nextIcon()">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <g class="icon" [class.is-active]="icon() === 'globe'">
+          <circle cx="50" cy="50" r="34" />
+          <ellipse cx="50" cy="50" rx="15" ry="34" />
+          <path d="M16 50h68M21 33h58M21 67h58M50 16v68" />
+        </g>
+        <g class="icon" [class.is-active]="icon() === 'smiley'">
+          <circle cx="50" cy="50" r="34" />
+          <path class="fill" d="M38 36v10M62 36v10" />
+          <path d="M33 58c9 13 25 13 34 0" />
+        </g>
+        <g class="icon" [class.is-active]="icon() === 'atom'">
+          <ellipse cx="50" cy="50" rx="36" ry="13" />
+          <ellipse cx="50" cy="50" rx="36" ry="13" transform="rotate(60 50 50)" />
+          <ellipse cx="50" cy="50" rx="36" ry="13" transform="rotate(-60 50 50)" />
+          <circle class="dot" cx="50" cy="50" r="5" />
+        </g>
+        <g class="icon" [class.is-active]="icon() === 'flask'">
+          <path d="M41 16h18M44 16v24L24 78c-3 6 1 10 7 10h38c6 0 10-4 7-10L56 40V16" />
+          <path d="M33 66h34" />
+          <circle cx="45" cy="76" r="3" />
+          <circle cx="57" cy="72" r="2" />
+        </g>
+        <g class="icon" [class.is-active]="icon() === 'bulb'">
+          <path d="M38 66c0-10-12-16-12-30a24 24 0 0 1 48 0c0 14-12 20-12 30Z" />
+          <path d="M39 74h22M41 82h18M45 66V50l5 5 5-5v16" />
+        </g>
+        <g class="icon" [class.is-active]="icon() === 'rocket'">
+          <path d="M50 12c14 10 20 28 16 48H34c-4-20 2-38 16-48Z" />
+          <circle cx="50" cy="36" r="7" />
+          <path d="M34 60l-12 12 4-22M66 60l12 12-4-22M42 66l8 20 8-20" />
+        </g>
+      </svg>
+    </button>
+
+    <!-- Speaker grille -->
+    <div class="speaker" aria-hidden="true">
+      <svg viewBox="-0.6 -0.6 7.2 7.2">
+        @for (dot of speakerDots; track $index) {
+          <circle [attr.cx]="dot.x" [attr.cy]="dot.y" r="0.32" />
+        }
+      </svg>
+    </div>
+
+    <!-- Slider: screen colour + playback speed -->
+    <label class="slider">
+      <span class="sd-sr-only">{{ t.slider }}</span>
+      <input type="range" min="0" max="100" step="1" [value]="hue()" (input)="onSlider($event)" />
+    </label>
+
+    <!-- Recorder -->
+    <button
+      type="button"
+      class="round rec"
+      [class.is-recording]="recording()"
+      [attr.aria-pressed]="recording()"
+      [title]="micDenied() ? '🎤 ✕' : t.recHint"
+      (click)="rec()"
+    >
+      {{ recording() ? t.stop : t.rec }}
+    </button>
+    <button
+      type="button"
+      class="round play"
+      [class.is-empty]="!hasRecording()"
+      [title]="hasRecording() ? t.playHint : t.recHint"
+      (click)="play()"
+    >
+      {{ t.play }}
+    </button>
+
+    <!-- Radio dial -->
+    <div class="knob-cell">
+      <div
+        class="knob"
+        role="slider"
+        tabindex="0"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        [attr.aria-valuenow]="dialValue()"
+        [attr.aria-label]="t.dial"
+        [title]="t.dial"
+        [style.transform]="'rotate(' + dialAngle() + 'deg)'"
+        (pointerdown)="dialDown($event)"
+        (pointermove)="dialMove($event)"
+        (pointerup)="dialUp()"
+        (pointercancel)="dialUp()"
+        (keydown)="dialKey($event)"
+      >
+        <span class="knob-dot"></span>
+      </div>
+      <span class="knob-stem" aria-hidden="true"></span>
+    </div>
+
+    <!-- Contact + join -->
+    <div class="big-cell contact">
+      @if (mailHref(); as href) {
+        <a class="big" [href]="href">{{ t.contact }}</a>
+        <a class="caption" [href]="href">{{ contact().email }}</a>
+      } @else if (phoneHref(); as href) {
+        <a class="big" [href]="href">{{ t.contact }}</a>
+        <a class="caption" [href]="href">{{ contact().phone }}</a>
+      }
+    </div>
+    <div class="big-cell join">
+      <a class="big" [routerLink]="joinPath()">{{ t.join }}</a>
+      <a class="caption" [routerLink]="joinPath()">{{ t.joinCaption }}</a>
+    </div>
+
+    <!-- Sounds -->
+    <button type="button" class="tile sample" [title]="t.sampleHint" (click)="sample()">{{ t.sample }}</button>
+    <button type="button" class="tile drum" [title]="t.drumHint" (click)="drum()">{{ t.drum }}</button>
+
+    <!-- News -->
+    <div class="news-cell">
+      <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+        <defs>
+          <path id="sd-board-ring-path" d="M100 100m-84 0a84 84 0 1 1 168 0a84 84 0 1 1-168 0" />
+        </defs>
+        <circle class="ring-line" cx="100" cy="100" r="70" />
+        <g class="ring-text">
+          <text>
+            <textPath href="#sd-board-ring-path" textLength="520">{{ t.ring }}</textPath>
+          </text>
+        </g>
+      </svg>
+      <a class="news" [routerLink]="newsPath()">{{ t.news }}</a>
+    </div>
+
+    <!-- Social: LinkedIn, Facebook, email, WhatsApp -->
+    @for (item of [
+      { key: 'li', href: linkedinHref(), label: t.linkedin, external: true },
+      { key: 'fb', href: facebookHref(), label: t.facebook, external: true },
+      { key: 'mail', href: mailHref(), label: t.mail, external: false },
+      { key: 'wa', href: whatsappHref(), label: t.whatsapp, external: true }
+    ]; track item.key) {
+      @if (item.href; as href) {
+        <a
+          [class]="'tile social ' + item.key"
+          [href]="href"
+          [attr.target]="item.external ? '_blank' : null"
+          [attr.rel]="item.external ? 'noopener' : null"
+          [attr.aria-label]="item.label"
+          [title]="item.label"
+        >
+          <ng-container *ngTemplateOutlet="socialIcon; context: { $implicit: item.key }" />
+        </a>
+      } @else {
+        <span [class]="'tile social is-off ' + item.key" [title]="item.label + ' — ' + t.soon">
+          <span class="sd-sr-only">{{ item.label }} — {{ t.soon }}</span>
+          <ng-container *ngTemplateOutlet="socialIcon; context: { $implicit: item.key }" />
+        </span>
+      }
+    }
+  </div>
+
+  <p class="footer-label">{{ t.footer }}</p>
+</div>
+
+<ng-template #socialIcon let-key>
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+    @switch (key) {
+      @case ('li') {
+        <rect x="16" y="40" width="15" height="44" rx="2" />
+        <circle cx="23.5" cy="23" r="8.5" />
+        <path d="M40 84V40h14v6c4-5 10-8 17-8 11 0 17 7 17 21v25H74V61c0-6-3-9-8-9-7 0-12 4-12 11v21Z" />
+      }
+      @case ('fb') {
+        <path d="M41 88V57H30V44h11V33c0-12 7-19 19-19 4 0 8 .5 10 1v12h-7c-6 0-8 3-8 8v9h14l-2 13H55v31Z" />
+      }
+      @case ('mail') {
+        <rect x="14" y="25" width="72" height="50" rx="6" />
+        <path d="M16 29l34 27 34-27" />
+      }
+      @case ('wa') {
+        <path d="M21 67a36 36 0 1 1 12 13l-19 6Z" />
+        <path
+          d="M39 33c-4 0-6 4-5 8 3 12 13 22 25 25 4 1 7-1 7-4v-4c0-1-1-2-2-2l-7-2c-1 0-2 0-3 1l-2 3c-6-3-9-7-11-12l3-2c1-1 1-2 1-3l-2-7c0-1-1-1-2-1Z"
+        />
+      }
+    }
+  </svg>
+</ng-template>

@@ -1,0 +1,630 @@
+// Contact board. Lines, text and shadows use the site blue; buttons use the playful chip colours
+// (story filters). Each layout assigns colours so that no two touching buttons share one.
+$yellow: #ffe14d;
+$sky: #6fc8ff;
+$pink: #ff8fc0;
+$green: #3ecf8e;
+$lilac: #b49bff;
+
+:host {
+  display: block;
+  color: var(--sd-blue);
+}
+
+.wrap {
+  container-type: inline-size;
+}
+
+// ── Grid ────────────────────────────────────────────────────────────────
+// Phones and tablets: 4 columns, at most 560px wide.
+.board {
+  --bw: 2.5px;
+  --gap: clamp(7px, 2.4cqi, 14px);
+  --pad: clamp(10px, 3cqi, 20px);
+  --w: min(100cqi, 560px);
+  --u: calc((var(--w) - 2 * var(--pad) - 3 * var(--gap) - 2 * var(--bw)) / 4);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: var(--u);
+  gap: var(--gap);
+  max-width: 560px;
+  margin-inline: auto;
+  padding: var(--pad);
+  border: var(--bw) solid var(--sd-blue);
+  border-radius: clamp(18px, 4cqi, 30px);
+  background: var(--sd-page);
+}
+
+.screen { grid-area: 1 / 1 / 3 / 5; }
+.loc { grid-area: 3 / 1; --fill: #{$pink}; }
+.phone { grid-area: 3 / 2; --fill: #{$sky}; }
+.news-cell { grid-area: 3 / 3; --fill: #{$pink}; }
+.icons { grid-area: 3 / 4; --fill: #{$green}; }
+.slider { grid-area: 4 / 1 / 7 / 2; --fill: #{$lilac}; }
+.contact { grid-area: 4 / 2 / 5 / 5; --fill: #{$yellow}; }
+.join { grid-area: 5 / 2 / 6 / 5; --fill: #{$sky}; }
+.rec { grid-area: 6 / 2; --fill: #{$pink}; }
+.play { grid-area: 6 / 3; --fill: #{$green}; }
+.knob-cell { grid-area: 6 / 4; --fill: #{$yellow}; }
+.sample { grid-area: 7 / 1 / 8 / 3; --fill: #{$sky}; }
+.drum { grid-area: 7 / 3; --fill: #{$pink}; }
+.speaker { grid-area: 7 / 4; }
+.social.li { grid-area: 8 / 1; --fill: #{$yellow}; }
+.social.fb { grid-area: 8 / 2; --fill: #{$green}; }
+.social.mail { grid-area: 8 / 3; --fill: #{$lilac}; }
+.social.wa { grid-area: 8 / 4; --fill: #{$sky}; }
+
+// Desktop: 8 columns × 4 rows, like the original board.
+@container (min-width: 880px) {
+  .board {
+    --gap: clamp(10px, 1.3cqi, 18px);
+    --pad: clamp(14px, 1.6cqi, 22px);
+    --w: min(100cqi, 1240px);
+    --u: calc((var(--w) - 2 * var(--pad) - 7 * var(--gap) - 2 * var(--bw)) / 8);
+
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    max-width: 1240px;
+  }
+
+  .loc { grid-area: 1 / 1; --fill: #{$yellow}; }
+  .phone { grid-area: 1 / 2; --fill: #{$sky}; }
+  .screen { grid-area: 1 / 3 / 3 / 7; }
+  .icons { grid-area: 1 / 7; --fill: #{$pink}; }
+  .speaker { grid-area: 1 / 8; }
+  .slider { grid-area: 2 / 1 / 5 / 2; --fill: #{$pink}; }
+  .rec { grid-area: 2 / 2; --fill: #{$green}; }
+  .sample { grid-area: 2 / 7; --fill: #{$green}; }
+  .drum { grid-area: 2 / 8; --fill: #{$yellow}; }
+  .play { grid-area: 3 / 2; --fill: #{$yellow}; }
+  .contact { grid-area: 3 / 3 / 4 / 5; --fill: #{$sky}; }
+  .join { grid-area: 3 / 5 / 4 / 7; --fill: #{$lilac}; }
+  .news-cell { grid-area: 3 / 7 / 5 / 9; --fill: #{$pink}; }
+  .knob-cell { grid-area: 4 / 2; --fill: #{$lilac}; }
+  .social.li { grid-area: 4 / 3; --fill: #{$green}; }
+  .social.fb { grid-area: 4 / 4; --fill: #{$yellow}; }
+  .social.mail { grid-area: 4 / 5; --fill: #{$pink}; }
+  .social.wa { grid-area: 4 / 6; --fill: #{$sky}; }
+}
+
+// ── Shared button look: blue outline + hard offset shadow, pressed on click ──
+.tile,
+.big,
+.round,
+.news,
+.knob,
+.slider {
+  border: var(--bw) solid var(--sd-blue);
+  background: var(--fill, var(--sd-page));
+  box-shadow: 4px 4px 0 var(--sd-blue);
+  color: var(--sd-blue);
+}
+
+.tile,
+.big,
+.round,
+.news {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease,
+    filter 120ms ease;
+  -webkit-tap-highlight-color: transparent;
+
+  &:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--sd-blue);
+  }
+
+  &:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 var(--sd-blue);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--sd-pink);
+    outline-offset: 3px;
+  }
+}
+
+.tile {
+  border-radius: clamp(10px, 1.4cqi, 14px);
+  font-size: clamp(11px, calc(var(--u) * 0.13), 17px);
+  letter-spacing: 0.04em;
+
+  svg {
+    width: 62%;
+    height: 62%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+
+    * {
+      vector-effect: non-scaling-stroke;
+    }
+  }
+
+  // No link set yet (e.g. LinkedIn): same look, it just doesn't move when pressed.
+  &.is-off {
+    cursor: default;
+
+    &:hover,
+    &:active {
+      transform: none;
+      box-shadow: 4px 4px 0 var(--sd-blue);
+    }
+  }
+}
+
+// ── Screen ──────────────────────────────────────────────────────────────
+.screen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 6px;
+  background-color: #00ffff;
+  transition: background-color 120ms linear;
+}
+
+// White graphics + `difference` = always the inverse of the screen colour (red on cyan, …).
+.graphics {
+  position: absolute;
+  inset: 0;
+  color: #ffffff;
+  mix-blend-mode: difference;
+
+  svg {
+    position: absolute;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+  }
+
+  .fill {
+    fill: currentColor;
+    stroke: none;
+  }
+}
+
+.battery {
+  top: 6%;
+  left: 3%;
+  width: clamp(22px, calc(var(--u) * 0.32), 40px);
+}
+
+.signal {
+  top: 6%;
+  right: 3%;
+  width: clamp(18px, calc(var(--u) * 0.26), 32px);
+}
+
+.logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 80%;
+  height: auto;
+  transform: translate(-50%, -54%);
+  animation:
+    logo-boot 900ms steps(6) both,
+    logo-glitch 7s 2s steps(1) infinite;
+  pointer-events: none;
+  user-select: none;
+}
+
+.clock {
+  position: absolute;
+  bottom: 6%;
+  left: 3%;
+  font-family: var(--sd-font-digits);
+  font-size: clamp(10px, calc(var(--u) * 0.12), 16px);
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  white-space: nowrap;
+}
+
+.volume {
+  position: absolute;
+  right: 2%;
+  bottom: 4%;
+  display: grid;
+  width: clamp(30px, calc(var(--u) * 0.36), 46px);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+
+  svg {
+    position: static;
+    width: 80%;
+    stroke-linecap: round;
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 1px;
+  }
+}
+
+// ── Icon tile ───────────────────────────────────────────────────────────
+.icons .icon {
+  transform: scale(0);
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  transition: transform 200ms ease;
+
+  &.is-active {
+    transform: scale(1);
+    transition: transform 200ms ease 300ms;
+  }
+
+  .dot,
+  .fill {
+    fill: currentColor;
+  }
+}
+
+.icons .icon .fill {
+  stroke-width: 6;
+}
+
+// ── Speaker ─────────────────────────────────────────────────────────────
+.speaker {
+  display: grid;
+  place-items: center;
+
+  svg {
+    width: 82%;
+    height: 82%;
+    fill: var(--sd-blue);
+  }
+}
+
+// ── Slider ──────────────────────────────────────────────────────────────
+.slider {
+  position: relative;
+  display: block;
+  border-radius: clamp(10px, 1.4cqi, 14px);
+  cursor: pointer;
+
+  // A horizontal range turned upright: bottom = black, then around the colour wheel.
+  input {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: calc((var(--u) * 3 + var(--gap) * 2) * 0.76);
+    height: 28px;
+    margin: 0;
+    background: transparent;
+    transform: translate(-50%, -50%) rotate(-90deg);
+    cursor: pointer;
+    appearance: none;
+
+    &::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 4px;
+      background: var(--sd-blue);
+    }
+
+    &::-moz-range-track {
+      height: 8px;
+      border-radius: 4px;
+      background: var(--sd-blue);
+    }
+
+    &::-webkit-slider-thumb {
+      width: 24px;
+      height: 24px;
+      margin-top: -8px;
+      border: var(--bw) solid var(--sd-blue);
+      border-radius: 3px;
+      background: var(--sd-page);
+      appearance: none;
+    }
+
+    &::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border: var(--bw) solid var(--sd-blue);
+      border-radius: 3px;
+      background: var(--sd-page);
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--sd-pink);
+      outline-offset: 4px;
+    }
+  }
+}
+
+// ── REC / PLAY ──────────────────────────────────────────────────────────
+.round {
+  width: 88%;
+  height: 88%;
+  place-self: center;
+  border-radius: 50%;
+  font-size: clamp(11px, calc(var(--u) * 0.14), 18px);
+  letter-spacing: 0.05em;
+
+  &.is-recording {
+    background: #ff3b30;
+    color: #ffffff;
+    animation: rec-pulse 1s ease-in-out infinite;
+  }
+
+  // PLAY before anything is recorded: full colour, it just nudges the visitor towards REC.
+  &.is-empty:active {
+    animation: nudge 300ms ease;
+  }
+}
+
+// ── Knob ────────────────────────────────────────────────────────────────
+.knob-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.knob {
+  position: relative;
+  width: 72%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--sd-pink);
+    outline-offset: 3px;
+  }
+}
+
+.knob-dot {
+  position: absolute;
+  bottom: 12%;
+  left: 50%;
+  width: 16%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--sd-blue);
+  transform: translateX(-50%);
+}
+
+.knob-stem {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: var(--bw);
+  height: 10%;
+  background: var(--sd-blue);
+}
+
+// ── CONTACT / JOIN ──────────────────────────────────────────────────────
+.big-cell {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: clamp(4px, calc(var(--u) * 0.05), 8px);
+}
+
+.big {
+  flex: 1;
+  min-height: 0;
+  border-radius: clamp(10px, 1.4cqi, 16px);
+  font-size: clamp(15px, calc(var(--u) * 0.24), 36px);
+  line-height: 1.1;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.caption {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  color: var(--sd-blue);
+  font-size: clamp(9px, calc(var(--u) * 0.095), 13px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &::before {
+    content: '';
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--sd-pink);
+  }
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// ── NEWS ────────────────────────────────────────────────────────────────
+.news-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.ring-line {
+  fill: none;
+  stroke: var(--sd-blue);
+  stroke-width: 2.5;
+}
+
+.ring-text {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: ring-spin 28s linear infinite;
+
+  text {
+    fill: var(--sd-blue);
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+}
+
+.news {
+  position: relative;
+  width: 48%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-size: clamp(10px, calc(var(--u) * 0.2), 30px);
+}
+
+// On phones the NEWS cell is a single square: just the button (+ ring line), no text ring.
+.news-cell .ring-text {
+  display: none;
+}
+
+.news-cell .news {
+  width: 88%;
+  font-size: clamp(9px, calc(var(--u) * 0.13), 15px);
+}
+
+.news-cell .ring-line {
+  display: none;
+}
+
+@container (min-width: 880px) {
+  .news-cell .ring-text,
+  .news-cell .ring-line {
+    display: inline;
+  }
+
+  .news-cell .news {
+    width: 50%;
+    font-size: clamp(13px, calc(var(--u) * 0.15), 22px);
+  }
+}
+
+// ── Footer label ────────────────────────────────────────────────────────
+.footer-label {
+  max-width: 1240px;
+  margin: 12px auto 0;
+  color: var(--sd-blue);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: right;
+}
+
+@container (max-width: 879px) {
+  .footer-label {
+    max-width: 560px;
+  }
+}
+
+// ── Animations ──────────────────────────────────────────────────────────
+@keyframes ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes nudge {
+  25% {
+    transform: translateX(-4px);
+  }
+
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes rec-pulse {
+  50% {
+    filter: brightness(1.25);
+  }
+}
+
+@keyframes logo-boot {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -54%) scaleY(0.05);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -54%) scaleY(0.4) skewX(-12deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -54%);
+  }
+}
+
+@keyframes logo-glitch {
+  0%,
+  92%,
+  100% {
+    transform: translate(-50%, -54%);
+    clip-path: none;
+  }
+
+  93% {
+    transform: translate(-52%, -54%) skewX(8deg);
+    clip-path: inset(10% 0 55% 0);
+  }
+
+  95% {
+    transform: translate(-48%, -52%);
+    clip-path: inset(45% 0 10% 0);
+  }
+
+  97% {
+    transform: translate(-50.5%, -55%) skewX(-6deg);
+    clip-path: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo,
+  .ring-text,
+  .round.is-recording {
+    animation: none;
+  }
+
+  .tile,
+  .big,
+  .round,
+  .news {
+    transition: none;
+  }
+}

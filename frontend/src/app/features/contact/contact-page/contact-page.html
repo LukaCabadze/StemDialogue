@@ -1,26 +1,9 @@
-@let copy = text().contact;
-
 @if (data(); as item) {
   <sd-page-hero [title]="item.page.title" />
 
-  <!-- Full width, like the home page: the line swings edge to edge through each way to reach us. -->
-  <section class="journey-section" [attr.aria-label]="item.page.title">
-    <sd-journey [stops]="stops()" [fromTop]="true" [shift]="0.15" />
+  <section class="sd-container board-section" [attr.aria-label]="item.page.title">
+    <sd-contact-board [contact]="item.contact" [socials]="item.socialLinks" />
   </section>
-
-  @if (item.page.bodyHtml || item.contact.email) {
-    <section class="sd-container outro">
-      @if (item.page.bodyHtml) {
-        <sd-rich-text class="body" [html]="item.page.bodyHtml" />
-      }
-      @if (item.contact.email; as email) {
-        <a class="sd-btn sd-btn--primary cta" [href]="'mailto:' + email">
-          <sd-icon name="mail" />
-          {{ copy.writeUs }}
-        </a>
-      }
-    </section>
-  }
 } @else if (contact.error()) {
   <div class="sd-container sd-section">
     <sd-error-state [error]="contact.error()" (retry)="contact.reload()" />

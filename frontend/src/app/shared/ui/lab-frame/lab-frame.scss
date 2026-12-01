@@ -121,6 +121,7 @@ $band-front: #9dbaf0;
   fill: #ffffff;
   opacity: 0;
   animation: lab-bubble 2.8s ease-in infinite;
+  --rise: -66px;
 }
 
 .drop {
@@ -171,6 +172,72 @@ $band-front: #9dbaf0;
   .band {
     opacity: 1;
   }
+}
+
+// ── Compact frame (screens under 1200px) ────────────────────────────────
+// Padding must match COMPACT_PADDING in lab-frame.geometry.ts: the content sits inside the tube and
+// the two flasks live in the bottom padding, so nothing covers the content.
+:host(.is-compact) {
+  .content {
+    display: block;
+    padding: 0;
+  }
+
+  .art {
+    display: none;
+  }
+
+  @media (max-width: 1199px) {
+    .content {
+      padding: 30px 30px 136px;
+    }
+
+    .art {
+      display: block;
+    }
+  }
+
+  .tube--outer {
+    stroke-width: 13;
+  }
+
+  .tube--inner {
+    stroke-width: 8;
+  }
+
+  .tube-flow {
+    stroke-width: 3;
+    stroke-dasharray: 10 13;
+  }
+
+  .outline,
+  .rim {
+    stroke-width: 3;
+  }
+
+  .arm--outer {
+    stroke-width: 9;
+  }
+
+  .arm--inner {
+    stroke-width: 4;
+  }
+
+  .liquid {
+    transform: translateY(48px);
+  }
+
+  .bubble {
+    --rise: -30px;
+  }
+
+  .drop {
+    stroke-width: 2;
+  }
+}
+
+:host(.is-compact.is-visible) .liquid {
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -251,7 +318,7 @@ $band-front: #9dbaf0;
 
   100% {
     opacity: 0;
-    transform: translateY(-66px);
+    transform: translateY(var(--rise));
   }
 }
 

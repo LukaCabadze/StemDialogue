@@ -2,7 +2,7 @@
   <ul class="menu" role="list">
     @for (entry of entries(); track entry.key) {
       @if (entry.kind === 'group') {
-        <li class="item has-children" [class.is-open]="openGroup() === entry.key">
+        <li class="item has-children" [style.--i]="$index" [class.is-open]="openGroup() === entry.key">
           <button
             type="button"
             class="link toggle"
@@ -30,11 +30,11 @@
         </li>
       } @else if (entry.fragment) {
         <!-- A section of another page: never marked as the current page. -->
-        <li class="item">
+        <li class="item" [style.--i]="$index">
           <a class="link" [routerLink]="entry.path" [fragment]="entry.fragment" (click)="followLink()">{{ entry.label }}</a>
         </li>
       } @else {
-        <li class="item">
+        <li class="item" [style.--i]="$index">
           <a
             class="link"
             [routerLink]="entry.path"
